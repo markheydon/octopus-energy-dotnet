@@ -1,7 +1,7 @@
 # Versioning Policy
 
 **Project:** OctopusEnergy.Client
-**Last updated:** 9 November 2026
+**Last updated:** 30 November 2026
 
 ---
 
@@ -100,6 +100,8 @@ The workflow builds, tests, packs `OctopusEnergy.Client`, publishes to NuGet.org
 
 | Date | Change | Reason |
 |---|---|---|
+| 30 November 2026 | Confirm `1.2.0` as current stable on NuGet | Documentation sweep after v1.2 tag |
+| 9 November 2026 | Publish `1.2.0` (milestone v1.2) | GraphQL customer extras on NuGet |
 | 8 November 2026 | Add *Latest on NuGet* and 1.1.0 → 1.2.0 upgrade pointer | Pre–1.2.0 consumer clarity |
 | 7 November 2026 | Add release labels quick reference; clarify v1.2 vs SCOPE v2 | Reduce doc scanning confusion |
 | 21 October 2026 | Release `1.1.0` | REST developer-experience milestone v1.1 (NuGet publish) |

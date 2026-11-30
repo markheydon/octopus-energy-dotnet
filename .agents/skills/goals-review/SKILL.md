@@ -26,7 +26,7 @@ Determine scope from user context:
 | PR number or branch | Changes against `main`, plus relevant docs and sample checks |
 | `@`-mentioned paths | Those paths against relevant goals |
 
-On `main`, the implemented customer SDK includes REST resources plus curated GraphQL-backed services (milestone **v1.2**). For a whole-repository review, inventory **all** services under `src/OctopusEnergy.Client/Services/` and classify GraphQL list methods per [ADR-0002](../../../adr/adr-0002-graphql-public-list-patterns.md) (Relay page methods, bounded `IReadOnlyList<T>`, not only `IAsyncEnumerable<T>` for REST). Latest NuGet (**1.1.0**) does not yet expose GraphQL public accessors; flag drift when docs imply otherwise. Run the Release build and tests when reviewing code changes, using [contributor setup](../../../docs/contributing-setup.md), and report pass/fail.
+On `main`, the implemented customer SDK includes REST resources plus curated GraphQL-backed services (milestone **v1.2**, shipped NuGet **1.2.0**). For a whole-repository review, inventory **all** services under `src/OctopusEnergy.Client/Services/` and classify GraphQL list methods per [ADR-0002](../../../adr/adr-0002-graphql-public-list-patterns.md) (Relay page methods, bounded `IReadOnlyList<T>`, not only `IAsyncEnumerable<T>` for REST). Flag drift when docs still describe GraphQL as source-only or list **1.1.0** as the latest package. Run the Release build and tests when reviewing code changes, using [contributor setup](../../../docs/contributing-setup.md), and report pass/fail.
 
 ## Checklist - map findings to goal IDs
 

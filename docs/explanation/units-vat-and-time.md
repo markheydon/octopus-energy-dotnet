@@ -68,5 +68,5 @@ This SDK returns documented rates; it does not predict wholesale prices or recom
 - [Tariff rates](../how-to/tariff-rates.md)
 - [Pagination](../how-to/pagination.md)
 - [Error handling](../how-to/error-handling.md)
-- [REST and GraphQL](rest-and-graphql.md) - REST on NuGet **1.1.0**; GraphQL customer extras on `main` until NuGet **1.2.x** ships
+- [REST and GraphQL](rest-and-graphql.md) - REST-only on NuGet **1.1.0**; REST plus GraphQL extras on **1.2.0** and later (pin **1.1.0** when you do not need GraphQL)
 - [Coding notes](https://github.com/markheydon/octopus-energy-dotnet/blob/main/docs/planning/coding-notes.md) (sections 7-9) - implementer source for numbers and quirks

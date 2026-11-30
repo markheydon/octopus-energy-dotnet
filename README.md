@@ -5,7 +5,7 @@ Unofficial .NET client for the [Octopus Energy](https://octopus.energy/) **custo
 [![CI](https://github.com/markheydon/octopus-energy-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/markheydon/octopus-energy-dotnet/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/OctopusEnergy.Client.svg)](https://www.nuget.org/packages/OctopusEnergy.Client/)
 
-> **Stable `1.x`.** The REST customer core shipped in `1.0.0`; `1.1.0` adds developer-experience improvements (hosting, testability, workflow helpers, consumption safety). Public API changes follow SemVer. See [VERSIONING.md](VERSIONING.md).
+> **Stable `1.x`.** The REST customer core shipped in `1.0.0`; `1.1.0` adds developer-experience improvements; **`1.2.0`** adds curated GraphQL-backed customer APIs on the same client. Public API changes follow SemVer. See [VERSIONING.md](VERSIONING.md).
 
 **Documentation:** [Consumer docs](https://markheydon.me.uk/octopus-energy-dotnet/) (GitHub Pages) - source in [`docs/`](docs/). Implementer notes: [coding notes](docs/planning/coding-notes.md).
 
