@@ -8,9 +8,9 @@ You want Home Mini / CAD telemetry without authoring GraphQL documents or walkin
 
 ## Prerequisites
 
-- NuGet **1.2.x** or a build from `main` (not package **1.1.0**) — [API coverage](../reference/api-coverage.md)
-- Dashboard API key — see [authentication](authentication.md)
-- Account number — see [accounts](accounts.md) or `client.Viewer` when you do not have one yet
+- NuGet **1.2.x** or a build from `main` (not package **1.1.0**) - [API coverage](../reference/api-coverage.md)
+- Dashboard API key - see [authentication](authentication.md)
+- Account number - see [accounts](accounts.md) or `client.Viewer` when you do not have one yet
 - SMETS hardware with telemetry entitlement (otherwise discovery returns empty lists or telemetry calls return `KT-CT-1111`)
 
 ## Discover EUI64 device ids
@@ -36,7 +36,7 @@ foreach (SmartMeterDevice device in devices)
 }
 ```
 
-An empty list means no smart devices were returned for the account — not an error.
+An empty list means no smart devices were returned for the account - not an error.
 
 ## Latest telemetry
 
@@ -73,7 +73,7 @@ IReadOnlyList<SmartMeterTelemetryReading> series = await client.SmartMeterTeleme
 
 ## Rate limits and errors
 
-Kraken documents a **125 calls per hour** limit on `smartMeterTelemetry` per user. Over-polling also surfaces field rate limits as `KT-CT-1199` (`OctopusEnergyKrakenFieldRateLimitException`). The SDK does **not** retry automatically — back off in your application (for example poll dashboards every few minutes, not every second). See [error handling](error-handling.md).
+Kraken documents a **125 calls per hour** limit on `smartMeterTelemetry` per user. Over-polling also surfaces field rate limits as `KT-CT-1199` (`OctopusEnergyKrakenFieldRateLimitException`). The SDK does **not** retry automatically - back off in your application (for example poll dashboards every few minutes, not every second). See [error handling](error-handling.md).
 
 For hourly GraphQL **complexity points**, use `client.RateLimits.GetRateLimitInfoAsync` alongside conservative telemetry polling.
 

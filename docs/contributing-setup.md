@@ -17,24 +17,28 @@ CI installs `8.0.x` and `10.0.x`.
 dotnet --list-sdks
 ```
 
-[global.json](../global.json) pins SDK `10.0.300` with `rollForward: latestFeature`.
+[global.json](../global.json) pins the `10.0.400` feature band with `rollForward: latestPatch` (CI and dev containers install the current `10.0.x` patch).
+
+## Dev Container (optional)
+
+Open the repository in the [Dev Container](../.devcontainer/devcontainer.json) for .NET 10 and 8, GitHub CLI, and agent tooling.
+
+`remoteEnv` can forward **`GH_TOKEN`** and **`CURSOR_API_KEY`** from your host for GitHub CLI and Cursor CLI inside the container. Set them only in your local environment; never commit tokens or keys to the repository.
 
 ## Clone and build
 
 ```bash
 git clone https://github.com/markheydon/octopus-energy-dotnet.git
 cd octopus-energy-dotnet
-dotnet clean OctopusEnergy.slnx && \
-dotnet restore OctopusEnergy.slnx && \
-dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror && \
-dotnet test OctopusEnergy.slnx --no-build --configuration Release
-```
-
-Warnings fail the build.
-
-```bash
+bash scripts/verify-no-em-dash.sh
 dotnet format OctopusEnergy.slnx --verify-no-changes
+dotnet build OctopusEnergy.slnx -c Release -warnaserror
+dotnet test --solution OctopusEnergy.slnx -c Release --no-build
 ```
+
+Microsoft Testing Platform (configured in [global.json](../global.json)) requires `--solution` when testing the `.slnx` file; a positional solution path is rejected on current .NET 10 SDKs.
+
+Warnings fail the build (`TreatWarningsAsErrors` in [`Directory.Build.props`](../Directory.Build.props)).
 
 ## Recorded HTTP fixtures
 

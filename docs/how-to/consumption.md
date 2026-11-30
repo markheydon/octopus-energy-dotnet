@@ -10,7 +10,7 @@ Non-smart meters may return an empty list. That is valid API behaviour, not an e
 
 ## Prerequisites
 
-- Dashboard API key — see [authentication](authentication.md)
+- Dashboard API key - see [authentication](authentication.md)
 - MPAN or MPRN and meter serial number (from account detail or your own records)
 
 ## List electricity consumption
@@ -168,9 +168,9 @@ See [error handling](error-handling.md).
 
 ## Related
 
-- [Account detail](accounts.md) — discover MPANs, MPRNs, and meter serials
-- [Tariff rates](tariff-rates.md) — standing charges and unit-rate history
-- [Pagination](pagination.md) — automatic vs single-page listing
-- [Units, VAT, and time](../explanation/units-vat-and-time.md) — kWh, BST, and rate matching
+- [Account detail](accounts.md) - discover MPANs, MPRNs, and meter serials
+- [Tariff rates](tariff-rates.md) - standing charges and unit-rate history
+- [Pagination](pagination.md) - automatic vs single-page listing
+- [Units, VAT, and time](../explanation/units-vat-and-time.md) - kWh, BST, and rate matching
 - [Authentication](authentication.md)
 - [API coverage](../reference/api-coverage.md)

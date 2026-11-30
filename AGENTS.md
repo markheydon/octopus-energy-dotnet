@@ -20,7 +20,7 @@ Read these before non-trivial changes:
 
 ## Language and Spelling
 
-All documentation, comments, and user-facing text **must use UK English**.
+All documentation, comments, and user-facing text **must use UK English**. Do not use the em dash (U+2014); see `CONVENTIONS.md` (Documentation).
 
 ## Tech Stack
 
@@ -42,15 +42,58 @@ There is **no** Blazor sample yet. Do not add one until v1 has a broader HTTP su
 
 ## Skills
 
-Project skills live in `.agents/skills/`. Read the matching `SKILL.md` when the task matches.
+### Configuration inventory
+
+[`.cursor/settings.json`](.cursor/settings.json) enables Cursor plugin bundles for **dotnet-agent-skills** (`dotnet`, `dotnet-test`, `dotnet-nuget`). Plugin skills load from the Cursor plugin cache, **not** from `.agents/skills/`. Do not pin `gitRef` in settings unless the user explicitly asks; unpinned entries track current skills from official .NET plugin sources.
+
+| Source | In this repo |
+| --- | --- |
+| Project skills | [`.agents/skills/`](.agents/skills/) (authored in git) |
+| .NET plugin bundles | `dotnet`, `dotnet-test`, `dotnet-nuget` |
+| `dotnet-inspect` companion | Vendored [`.agents/skills/dotnet-inspect/`](.agents/skills/dotnet-inspect/) ([richlander/dotnet-inspect](https://github.com/richlander/dotnet-inspect)); separate from the Microsoft plugin bundles |
+
+### Project skills
 
 | Skill | Use when |
-|---|---|
+| --- | --- |
 | `create-architectural-decision-record` | Creating or major-updating an ADR |
-| `code-review` | Reviewing code changes for merge-blocking issues |
+| `code-review` | PR or branch review before merge (see `.cursor/commands/loop-code-review.md`) |
 | `goals-review` | Auditing changes or repository health against project goals and scope |
-| `documentation-writer` | Diátaxis-aligned documentation |
-| `project-documentation` | Project-aware docs placement |
+| `project-documentation` | Diátaxis and project-aware docs (README, `docs/`, NuGet readme, placement); prefer over `documentation-writer` for new work |
+| `documentation-writer` | Optional Diátaxis layer when paired with `project-documentation` |
+| `implementation-guardrails` | Non-trivial SDK work, refactors, analyzer/build fixes - root-cause and proportionality discipline |
+| `dotnet-inspect` | Evidence-first .NET package and API investigation |
+
+### Precedence (repository guidance wins)
+
+| Topic | Use first | Plugin skill only when |
+| --- | --- | --- |
+| Customer API surface | `CONVENTIONS.md`, [coding-notes](docs/planning/coding-notes.md), allow-list | `csharp-refactoring`, `dotnet-breaking-changes` for mechanical API changes |
+| Implementation / architecture | `implementation-guardrails` + ADRs | `csharp-refactoring`, `csharp-expert`, `msbuild` for mechanical or build-specific work |
+| Pre-merge review | `code-review` | - |
+| Goals / scope drift | `goals-review` | - |
+| Tests | `CONVENTIONS.md`, `.cursor/rules/testing.mdc` | `run-tests`, `platform-detection`, `code-testing`, `test-gap-analysis`; not `writing-mstest-tests` |
+| NuGet / CPM | Explicit user approval in this file | `convert-to-cpm` when maintaining `Directory.Packages.props` |
+
+### Curated plugin routing
+
+| Skill or bundle | Use when |
+| --- | --- |
+| `run-tests` | Choosing correct `dotnet test` / MTP flags for this solution |
+| `platform-detection` | Uncertain test platform before running or filtering |
+| `code-testing` | Writing or repairing xUnit tests (respect repo assert and mock rules) |
+| `test-gap-analysis` | Checking whether tests would catch a production change |
+| `csharp-refactoring` | Behaviour-preserving refactors (pair with `dotnet-breaking-changes` if public API) |
+| `msbuild` | Build failures, targets, binlogs (not routine feature work) |
+| `convert-to-cpm` | Central package management changes |
+
+### Central package management
+
+Do not add or remove NuGet packages unless the user has explicitly instructed that work. When implementation **does** introduce packages, or when you are explicitly maintaining central versions:
+
+- Add package versions only in `Directory.Packages.props`.
+- Pin each newly introduced package at the **latest stable version** available when it is added.
+- Before finishing dependency-related work, run `dotnet package list --outdated`, upgrade where appropriate, then run the full test suite after version changes.
 
 ## Task Routing
 
@@ -99,7 +142,7 @@ For all issue types: link `GOALS.md`, include scope, acceptance criteria, and ri
 
 ## Pull request workflow
 
-When the user asks you to open a pull request (or a plan ends with that step), follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and match the shape of recent story PRs (for example [#76](https://github.com/markheydon/octopus-energy-dotnet/pull/76)).
+When the user asks you to open a pull request (or a plan ends with that step), follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md), [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md), and match the shape of recent story PRs (for example [#76](https://github.com/markheydon/octopus-energy-dotnet/pull/76)).
 
 ### Before opening
 
@@ -107,9 +150,10 @@ When the user asks you to open a pull request (or a plan ends with that step), f
 2. Run and pass (Release configuration):
 
 ```bash
+bash scripts/verify-no-em-dash.sh
 dotnet format OctopusEnergy.slnx --verify-no-changes
 dotnet build OctopusEnergy.slnx -c Release -warnaserror
-dotnet test OctopusEnergy.slnx -c Release --no-build
+dotnet test --solution OctopusEnergy.slnx -c Release --no-build
 ```
 
 3. Update related docs, `plan/RELEASE.md` when public behaviour changes, and issue-linked acceptance criteria.
@@ -208,3 +252,15 @@ EOF
 After creation, confirm labels and milestone match the linked issue (`gh pr view --json labels,milestone`).
 
 Return the PR URL to the user. Do not merge without human review.
+
+## Optional workflow removal
+
+### Em dash CI rule
+
+Run:
+
+```bash
+bash scripts/remove-no-em-dash-ci.sh
+```
+
+Or delete [`.github/workflows/no-em-dash.yml`](.github/workflows/no-em-dash.yml) manually.

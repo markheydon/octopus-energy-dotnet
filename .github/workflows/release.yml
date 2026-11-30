@@ -47,7 +47,7 @@ jobs:
           dotnet clean OctopusEnergy.slnx
           dotnet restore OctopusEnergy.slnx
           dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror
-          dotnet test OctopusEnergy.slnx --no-build --configuration Release --report-trx --results-directory TestResults
+          dotnet test --solution OctopusEnergy.slnx --no-build --configuration Release --report-trx --results-directory TestResults
 
       - name: Pack
         run: dotnet pack src/OctopusEnergy.Client/OctopusEnergy.Client.csproj --no-build --configuration Release --output ./nupkg

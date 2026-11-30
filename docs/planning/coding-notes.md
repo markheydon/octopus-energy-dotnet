@@ -2,7 +2,7 @@
 
 **Last updated:** 8 November 2026  
 **Audience:** implementers of this SDK, not package consumers.  
-**Status:** planning. Runtime customer GraphQL allow-list verified **8 November 2026** — see [graphql-customer-allow-list.md](graphql-customer-allow-list.md).
+**Status:** planning. Runtime customer GraphQL allow-list verified **8 November 2026** - see [graphql-customer-allow-list.md](graphql-customer-allow-list.md).
 
 These notes are the findings that should shape milestones **v1.0**–**v1.2** code ([release labels](../../VERSIONING.md#release-labels-quick-reference)). Official docs: [docs.octopus.energy](https://docs.octopus.energy/), [developer.octopus.energy](https://developer.octopus.energy/), GraphQL IDE at [api.octopus.energy/v1/graphql/](https://api.octopus.energy/v1/graphql/), deprecations at [announcements.kraken.tech](https://announcements.kraken.tech/announcements/public/).
 
@@ -107,7 +107,7 @@ Rate limits on the mutation include `email_from_graphql_input_fields` 5/m, `fail
 
 ---
 
-## 5. GraphQL (milestone v1.2) — candidate customer operations
+## 5. GraphQL (milestone v1.2) - candidate customer operations
 
 The authoritative runtime matrix is [graphql-customer-allow-list.md](graphql-customer-allow-list.md). Re-probe before shipping a new public method.
 
@@ -209,7 +209,7 @@ REST account is enough for v1 if the caller supplies `account_number`. Discoveri
 
 No public sandbox. CI must use **recorded fixtures**. Optional live checks behind explicit env vars, never default-on, never commit keys. The [products console sample](../../samples/README.md) is the current local live smoke; it is not run in CI.
 
-The maintainer probe account has no gas meter, so `createGasMeterReading` allow-list verification is deferred. Gas SDK behaviour is covered by schema-aligned unit fixtures (#99). Re-probe when a gas-capable dashboard key or Octopus sandbox account is available — see [graphql-customer-allow-list.md](graphql-customer-allow-list.md) **Future testing**.
+The maintainer probe account has no gas meter, so `createGasMeterReading` allow-list verification is deferred. Gas SDK behaviour is covered by schema-aligned unit fixtures (#99). Re-probe when a gas-capable dashboard key or Octopus sandbox account is available - see [graphql-customer-allow-list.md](graphql-customer-allow-list.md) **Future testing**.
 
 Home Assistant’s client ([BottlecapDave/HomeAssistant-OctopusEnergy](https://github.com/BottlecapDave/HomeAssistant-OctopusEnergy)) is the best map of what customer tokens actually do. ImpSoft.OctopusEnergy and aiooctopusenergy cover REST only.
 

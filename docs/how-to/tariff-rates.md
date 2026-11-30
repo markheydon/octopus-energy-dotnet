@@ -4,7 +4,7 @@ List standing charges and unit-rate history for a parsed `TariffCode`. These are
 
 ## When to use this guide
 
-You have a tariff code — from an account agreement, product detail, or `TariffCode.Parse` — and need rate history rather than the snapshot values on `ProductTariff`. See [tariff codes and GSP](tariff-codes.md) for parsing and GSP mapping.
+You have a tariff code - from an account agreement, product detail, or `TariffCode.Parse` - and need rate history rather than the snapshot values on `ProductTariff`. See [tariff codes and GSP](tariff-codes.md) for parsing and GSP mapping.
 
 ## Prerequisites
 
@@ -123,9 +123,9 @@ Pagination is automatic. The SDK follows REST `next` links until all pages are r
 
 Each `TariffCharge` row has:
 
-- `ValidFrom` and `ValidTo` — the rate period; `ValidTo == null` means open-ended
-- `ValueExcVat` and `ValueIncVat` — use the field that matches your display or reconciliation need
-- `PaymentMethod` — when the API returns it (`WireField<ProductPaymentMethod>?`; known wire tokens `direct_debit_monthly`, `direct_debit_quarterly`, `non_direct_debit`; unknown tokens deserialize without throwing)
+- `ValidFrom` and `ValidTo` - the rate period; `ValidTo == null` means open-ended
+- `ValueExcVat` and `ValueIncVat` - use the field that matches your display or reconciliation need
+- `PaymentMethod` - when the API returns it (`WireField<ProductPaymentMethod>?`; known wire tokens `direct_debit_monthly`, `direct_debit_quarterly`, `non_direct_debit`; unknown tokens deserialize without throwing)
 
 Agile unit rates are in **UTC**. When joining rates to consumption intervals, match on `DateTimeOffset` instants, not wall-clock hour. See [units, VAT, and time](../explanation/units-vat-and-time.md).
 
@@ -152,9 +152,9 @@ if (code is not null)
 
 ## Related
 
-- [Tariff codes and GSP](tariff-codes.md) — parse and compose tariff codes
-- [Products catalogue](products.md) — catalogue snapshots and `TryGetTariff`
-- [Consumption](consumption.md) — smart-meter intervals
-- [Units, VAT, and time](../explanation/units-vat-and-time.md) — p/kWh, VAT fields, BST, Agile 16:00
+- [Tariff codes and GSP](tariff-codes.md) - parse and compose tariff codes
+- [Products catalogue](products.md) - catalogue snapshots and `TryGetTariff`
+- [Consumption](consumption.md) - smart-meter intervals
+- [Units, VAT, and time](../explanation/units-vat-and-time.md) - p/kWh, VAT fields, BST, Agile 16:00
 - [Pagination](pagination.md)
 - [API coverage](../reference/api-coverage.md)

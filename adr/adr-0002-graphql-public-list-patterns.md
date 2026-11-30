@@ -66,5 +66,5 @@ DEC-005: Validate documented Relay limits with `GraphQlRelayLimits.ValidateFirst
 ## References
 
 - **REF-001**: [ADR-0001](adr-0001-customer-sdk-dual-transport.md)
-- **REF-002**: [SCOPE.md](../SCOPE.md) — GraphQL pagination limits
+- **REF-002**: [SCOPE.md](../SCOPE.md) - GraphQL pagination limits
 - **REF-003**: [docs/how-to/pagination.md](../docs/how-to/pagination.md)

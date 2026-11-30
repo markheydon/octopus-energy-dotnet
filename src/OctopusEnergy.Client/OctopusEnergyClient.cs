@@ -25,7 +25,7 @@ namespace OctopusEnergy.Client;
 /// When constructed with a dashboard API key, GraphQL-backed resource services
 /// (<see cref="Viewer"/>, <see cref="RateLimits"/>, <see cref="MeterReadings"/>,
 /// <see cref="AccountBilling"/>, <see cref="Devices"/>, <see cref="SmartMeterTelemetry"/>, <see cref="Octoplus"/>, <see cref="ProductSwitch"/>) exchange the key for a Kraken JWT
-/// internally on first use — callers do not choose transport per call or attach tokens.
+/// internally on first use - callers do not choose transport per call or attach tokens.
 /// </remarks>
 public sealed class OctopusEnergyClient : IOctopusEnergyClient
 {

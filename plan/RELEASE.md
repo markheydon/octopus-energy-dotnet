@@ -23,7 +23,7 @@ Maintainer guide for publishing `OctopusEnergy.Client` to NuGet.org. Policy: [VE
 
 For subsequent releases, bump `<Version>` in the csproj, merge to `main`, then tag and push (for example `v1.0.1` or `v1.1.0`).
 
-## 1.1.0 — REST developer experience (21 October 2026)
+## 1.1.0 - REST developer experience (21 October 2026)
 
 Milestone v1.1. Hosting, testability, workflow helpers, consumption safety, API hygiene, trim-safe REST JSON, and consumer how-tos.
 
@@ -37,7 +37,7 @@ Milestone v1.1. Hosting, testability, workflow helpers, consumption safety, API 
 - `OctopusEnergyTime.AssumeEuropeLondon` now throws for spring-forward gap times and resolves ambiguous autumn-back hours to standard time (GMT). Previously, gap times were accepted with an incorrect offset.
 - `ConsumptionPricePeriodMatching` now matches by rate period containing the interval start (`[ValidFrom, ValidTo)`), not exact `ValidFrom == IntervalStart`. This avoids silently dropping overlapping consumption intervals; the matched rate may use a different offset representation from `IntervalStart`. Matching uses interval start only (not full interval overlap). When multiple rates contain the start, the latest `ValidFrom` wins; equal `ValidFrom` ties prefer the first rate in the supplied list (previously duplicate keys in the internal dictionary kept the last rate).
 
-## 1.2.0 — GraphQL customer extras (9 November 2026)
+## 1.2.0 - GraphQL customer extras (9 November 2026)
 
 Milestone **v1.2**: curated GraphQL-backed customer APIs on the same `OctopusEnergyClient`, typed REST wire fields, dependency injection registration, and trim-safe GraphQL JSON.
 
@@ -61,7 +61,7 @@ Milestone **v1.2**: curated GraphQL-backed customer APIs on the same `OctopusEne
 - **GraphQL JSON source generation.** GraphQL request envelopes and service response DTOs deserialize via `OctopusEnergyJsonContext` (no reflection fallback in the client assembly). `GraphQlClient.ExecuteAsync<TData>` / `ExecuteAsync<TData,TVariables>` replace untyped variable bags; `RestClient` uses the same context-only deserializer for API error bodies.
 - **Dependency injection.** `AddOctopusEnergyClient(IServiceCollection, Action<OctopusEnergyClientOptions>)` registers a singleton `IOctopusEnergyClient` with `OctopusEnergyClientHandler` (API key on outbound requests). Documented in [authentication](../docs/how-to/authentication.md).
 - **Tracker tariff daily pricing.** No public GraphQL SDK wrapper until allow-list live probe; use REST tracker URLs or tariff rate lists ([coding notes](../docs/planning/coding-notes.md)).
-- **Trim-safe GraphQL JSON** — GraphQL envelopes and service DTOs share `OctopusEnergyJsonContext` with REST; the client assembly does not fall back to reflection. Does not claim full Native AOT compatibility for the entire package (see issue #68).
+- **Trim-safe GraphQL JSON** - GraphQL envelopes and service DTOs share `OctopusEnergyJsonContext` with REST; the client assembly does not fall back to reflection. Does not claim full Native AOT compatibility for the entire package (see issue #68).
 
 ### 1.2.0 tag checklist (completed 9 November 2026)
 
@@ -76,7 +76,7 @@ Milestone **v1.2**: curated GraphQL-backed customer APIs on the same `OctopusEne
 
 1. [x] Release checks passed (`dotnet format`, `build -c Release -warnaserror`, `test -c Release --no-build`).
 2. [x] `<Version>` **1.2.0** and package description updated in `OctopusEnergy.Client.csproj`.
-3. [x] **1.2.0 — GraphQL customer extras** section in this file.
+3. [x] **1.2.0 - GraphQL customer extras** section in this file.
 4. [x] [API coverage](../docs/reference/api-coverage.md) and [README.md](../README.md) updated for NuGet **1.2.0**.
 5. [x] [graphql-customer-allow-list.md](../docs/planning/graphql-customer-allow-list.md) aligned with API coverage **Public SDK** rows.
 6. [ ] Optional live allow-list re-probe (not run for this tag).

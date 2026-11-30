@@ -19,11 +19,11 @@ Stable on NuGet **1.2.0** (REST customer core, developer experience, and curated
 
 Pin **1.1.0** when you need REST only (no GraphQL accessors).
 
-Roadmap (GitHub milestone → NuGet version; all stay on package **1.x** — see [release labels](VERSIONING.md#release-labels-quick-reference)):
+Roadmap (GitHub milestone → NuGet version; all stay on package **1.x** - see [release labels](VERSIONING.md#release-labels-quick-reference)):
 
-- **v1.0** REST core — shipped **`1.0.0`**: products, tariffs, unit rates, standing charges, GSP, account, smart-meter consumption
-- **v1.1** REST developer experience — shipped **`1.1.0`**: HttpClientFactory, interfaces, workflow helpers, safer consumption listing, 429 retry, trim-safe REST JSON, consumer how-tos
-- **v1.2** GraphQL extras — shipped **`1.2.0`** (not `2.0.0`): **viewer**, **rate limits**, **electricity and gas meter readings** (gas allow-list live probe deferred — no gas-capable dashboard key), **reading consent**, **account billing**, **SmartFlex devices**, **Home Mini telemetry**, **Octoplus** (public-host enrolment/points/wheel; not saving sessions on `api.backend.octopus.energy`), and **product switch**; **`AddOctopusEnergyClient`**, typed REST `WireField<T>` enums, GraphQL JSON source generation, and opt-in meter reading mutations in the Products console sample
+- **v1.0** REST core - shipped **`1.0.0`**: products, tariffs, unit rates, standing charges, GSP, account, smart-meter consumption
+- **v1.1** REST developer experience - shipped **`1.1.0`**: HttpClientFactory, interfaces, workflow helpers, safer consumption listing, 429 retry, trim-safe REST JSON, consumer how-tos
+- **v1.2** GraphQL extras - shipped **`1.2.0`** (not `2.0.0`): **viewer**, **rate limits**, **electricity and gas meter readings** (gas allow-list live probe deferred - no gas-capable dashboard key), **reading consent**, **account billing**, **SmartFlex devices**, **Home Mini telemetry**, **Octoplus** (public-host enrolment/points/wheel; not saving sessions on `api.backend.octopus.energy`), and **product switch**; **`AddOctopusEnergyClient`**, typed REST `WireField<T>` enums, GraphQL JSON source generation, and opt-in meter reading mutations in the Products console sample
 
 ## Installation
 
@@ -55,7 +55,7 @@ See [getting started](https://markheydon.me.uk/octopus-energy-dotnet/tutorial/ge
 | Host | Supported without extra MSBuild JSON settings |
 |------|-----------------------------------------------|
 | SDK-style `.csproj` apps | Yes |
-| File-based apps (`dotnet run app.cs`, .NET 10+) | Yes — use `#:package OctopusEnergy.Client@<version>` |
+| File-based apps (`dotnet run app.cs`, .NET 10+) | Yes - use `#:package OctopusEnergy.Client@<version>` |
 | Native AOT publish of apps using this library | REST and GraphQL JSON deserialisation is source-generated; the package is not marketed as fully AOT-compatible end-to-end |
 
 File-based apps enable trim-friendly JSON defaults. You do not need `#:property JsonSerializerIsReflectionEnabledByDefault=true` for this client.
@@ -68,7 +68,7 @@ cd octopus-energy-dotnet
 dotnet clean OctopusEnergy.slnx && \
 dotnet restore OctopusEnergy.slnx && \
 dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror && \
-dotnet test OctopusEnergy.slnx --no-build --configuration Release
+dotnet test --solution OctopusEnergy.slnx --no-build --configuration Release
 ```
 
 Contributor setup: [docs/contributing-setup.md](docs/contributing-setup.md). For a local live API smoke check, see [samples/](samples/).

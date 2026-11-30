@@ -10,9 +10,9 @@ The gas mutation is implemented from the public Kraken schema and unit-test fixt
 
 ## Prerequisites
 
-- NuGet **1.2.x** or a build from `main` (not package **1.1.0**) — [API coverage](../reference/api-coverage.md)
-- Dashboard API key — see [authentication](authentication.md)
-- MPAN / MPRN and meter serial numbers — for example from [account detail](accounts.md)
+- NuGet **1.2.x** or a build from `main` (not package **1.1.0**) - [API coverage](../reference/api-coverage.md)
+- Dashboard API key - see [authentication](authentication.md)
+- MPAN / MPRN and meter serial numbers - for example from [account detail](accounts.md)
 - Reading date as `DateTimeOffset` (the SDK sends the UK civil date to Kraken)
 
 ## Reading consent granularity
@@ -101,6 +101,6 @@ The [Products console sample](../../samples/README.md) queries reading consent b
 
 ## Related
 
-- [Account detail](accounts.md) — MPAN, MPRN, and serial discovery via REST
+- [Account detail](accounts.md) - MPAN, MPRN, and serial discovery via REST
 - [REST and GraphQL](../explanation/rest-and-graphql.md)
 - [GraphQL customer allow-list](../planning/graphql-customer-allow-list.md)

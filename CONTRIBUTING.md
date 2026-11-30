@@ -29,19 +29,15 @@ Requirements:
 - .NET 10.0 SDK and runtime (primary focus).
 
 ```bash
-dotnet clean OctopusEnergy.slnx && \
-dotnet restore OctopusEnergy.slnx && \
-dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror && \
-dotnet test OctopusEnergy.slnx --no-build --configuration Release
+bash scripts/verify-no-em-dash.sh
+dotnet format OctopusEnergy.slnx --verify-no-changes
+dotnet build OctopusEnergy.slnx -c Release -warnaserror
+dotnet test --solution OctopusEnergy.slnx -c Release --no-build
 ```
+
+For documentation-only or mixed changes, run `bash scripts/verify-no-em-dash.sh` to guard against em dashes in product-scope markdown.
 
 `TreatWarningsAsErrors` is set in [`Directory.Build.props`](Directory.Build.props).
-
-Verify formatting:
-
-```bash
-dotnet format OctopusEnergy.slnx --verify-no-changes
-```
 
 ## Branch and Pull Request Workflow
 

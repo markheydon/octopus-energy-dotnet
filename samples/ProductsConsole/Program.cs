@@ -702,7 +702,7 @@ static async Task RunElectricityMeterReadingsSmokeAsync(
 {
     Console.WriteLine();
     Console.WriteLine(
-        "Electricity meter readings (GraphQL-backed, API key; historic probe — Kraken may persist if the mutation succeeds):");
+        "Electricity meter readings (GraphQL-backed, API key; historic probe - Kraken may persist if the mutation succeeds):");
 
     ElectricityMeterReadingCreate request = new()
     {
@@ -747,7 +747,7 @@ static async Task RunGasMeterReadingsSmokeAsync(
 {
     Console.WriteLine();
     Console.WriteLine(
-        "Gas meter readings (GraphQL-backed, API key; historic probe — Kraken may persist if the mutation succeeds):");
+        "Gas meter readings (GraphQL-backed, API key; historic probe - Kraken may persist if the mutation succeeds):");
 
     GasMeterReadingCreate request = new()
     {

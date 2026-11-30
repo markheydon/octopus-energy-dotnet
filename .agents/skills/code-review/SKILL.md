@@ -11,6 +11,8 @@ description: >-
 
 Review as a principal architect and senior developer. Treat the change set like a pull request from another experienced developer. Focus only on issues that would influence your decision to **approve or reject** the pull request. Lead with findings, ordered by severity. Do not make code changes unless the user explicitly asks.
 
+For automated Bugbot or security-focused subagent reviews, use `/review-bugbot` and `/review-security` unless the user wants this review only.
+
 For project-goal or scope drift, use the `goals-review` skill. Mention such drift here only when it also creates a correctness or maintainability issue that should block approval.
 
 ## Scope
@@ -59,7 +61,7 @@ If there is no diff, say so in one sentence and stop.
 6. When unsure whether something is a real issue, investigate callers and run targeted tests before reporting.
 7. Report only issues you would expect a senior engineer to raise during a real pull request review.
 
-Meaningful changes should pass the Release build and test gate in [contributor setup](../../../docs/contributing-setup.md). Use that when judging whether a finding blocks approval.
+Meaningful changes should pass the build/test commands in [AGENTS.md](../../../AGENTS.md) against `OctopusEnergy.slnx`. Use that when judging whether a finding blocks approval.
 
 ## Output
 
@@ -67,10 +69,10 @@ Lead with findings. Keep summary and praise minimal.
 
 For each issue, provide:
 
-- **Severity** — Critical, High, Medium, or Low.
-- **Location** — `path/to/file.cs:line` (or code citation when reporting in chat).
-- **Why it matters** — tie to approve/reject risk.
-- **Suggested improvement** — concrete, actionable fix direction (do not implement unless asked).
+- **Severity** - Critical, High, Medium, or Low.
+- **Location** - `path/to/file.cs:line` (or code citation when reporting in chat).
+- **Why it matters** - tie to approve/reject risk.
+- **Suggested improvement** - concrete, actionable fix direction (do not implement unless asked).
 
 Present issues in a compact markdown table sorted by severity (highest first):
 
@@ -89,4 +91,4 @@ If no significant issues are found, say so explicitly. Mention residual risks or
 ## After the review
 
 - Do not implement fixes, commit, or push unless the user explicitly asks.
-- If the user asks to fix findings, apply minimal correct diffs, match existing conventions, then run the contributing build/test commands before claiming the review is clear.
+- If the user asks to fix findings, apply minimal correct diffs, match existing conventions, then run the AGENTS.md build/test commands before claiming the review is clear.

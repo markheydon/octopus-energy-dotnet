@@ -18,10 +18,10 @@ Docs use three names for the same roadmap. **They are not NuGet major versions.*
 | What you see | What it means | Example (GraphQL extras) |
 |---|---|---|
 | **GitHub milestone** | Release timebox for issues and pull requests | **v1.2** |
-| **NuGet version** | Package version on nuget.org (SemVer) | **1.2.x** when shipped — **not** `2.0.0` |
+| **NuGet version** | Package version on nuget.org (SemVer) | **1.2.x** when shipped - **not** `2.0.0` |
 | **SCOPE phase** | Feature-generation label in [SCOPE.md](SCOPE.md) and ADRs only | **v2** (after REST core) |
 
-**Roadmap in one line:** milestone **v1.0** REST core → **v1.1** REST developer experience → **v1.2** GraphQL extras — all ship on NuGet **1.x**.
+**Roadmap in one line:** milestone **v1.0** REST core → **v1.1** REST developer experience → **v1.2** GraphQL extras - all ship on NuGet **1.x**.
 
 Prefer **v1.2** in README and consumer docs. Use **SCOPE v2** only when pointing at the scope document or historical ADR text.
 
@@ -40,7 +40,7 @@ Tag format: `1.x.y` (for example `1.0.0`).
 | Package version | Git tag | Milestone | What you get |
 |---|---|---|---|
 | **1.2.0** (published) | `v1.2.0` | v1.2 | REST customer core plus developer experience and curated GraphQL-backed services, typed wire enums (`WireField<T>` on selected REST models), `AddOctopusEnergyClient`, and trim-safe GraphQL JSON (`OctopusEnergyJsonContext`) |
-| **1.1.0** (published) | `v1.1.0` | v1.1 | REST customer core plus developer experience (hosting, interfaces, retries, trim-safe REST JSON) — no GraphQL accessors |
+| **1.1.0** (published) | `v1.1.0` | v1.1 | REST customer core plus developer experience (hosting, interfaces, retries, trim-safe REST JSON) - no GraphQL accessors |
 
 The newest stable package on [nuget.org](https://www.nuget.org/packages/OctopusEnergy.Client/) is **1.2.0**. Pin `1.1.0` when you only need REST.
 
@@ -56,7 +56,7 @@ The newest stable package on [nuget.org](https://www.nuget.org/packages/OctopusE
 | **Beta** | `0.x.y-beta.n` | v1 feature-complete | No known blocking issues; API surface ready for feedback |
 | **Stable** | `1.0.0` and above | Beta sign-off | Goals in GOALS.md met |
 
-**Shipped:** `1.0.0` (18 September 2026) — first stable release of the REST customer core.
+**Shipped:** `1.0.0` (18 September 2026) - first stable release of the REST customer core.
 
 GraphQL work (milestone **v1.2**, SCOPE phase **v2**) ships as NuGet `1.x` minors. It must not block **1.0.0** REST MVP. See [release labels](#release-labels-quick-reference) above.
 
