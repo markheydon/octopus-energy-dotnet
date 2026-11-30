@@ -68,7 +68,7 @@ cd octopus-energy-dotnet
 dotnet clean OctopusEnergy.slnx && \
 dotnet restore OctopusEnergy.slnx && \
 dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror && \
-dotnet test OctopusEnergy.slnx --no-build --configuration Release
+dotnet test --solution OctopusEnergy.slnx --no-build --configuration Release
 ```
 
 Contributor setup: [docs/contributing-setup.md](docs/contributing-setup.md). For a local live API smoke check, see [samples/](samples/).

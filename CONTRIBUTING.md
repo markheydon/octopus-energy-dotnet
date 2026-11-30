@@ -32,7 +32,7 @@ Requirements:
 bash scripts/verify-no-em-dash.sh
 dotnet format OctopusEnergy.slnx --verify-no-changes
 dotnet build OctopusEnergy.slnx -c Release -warnaserror
-dotnet test OctopusEnergy.slnx -c Release --no-build
+dotnet test --solution OctopusEnergy.slnx -c Release --no-build
 ```
 
 For documentation-only or mixed changes, run `bash scripts/verify-no-em-dash.sh` to guard against em dashes in product-scope markdown.

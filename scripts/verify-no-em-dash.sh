@@ -30,7 +30,7 @@ for dir in docs adr specs plan .github; do
   fi
 done
 
-for md in AGENTS.md CONVENTIONS.md README.md SCOPE.md VERSIONING.md GOALS.md; do
+for md in AGENTS.md CONVENTIONS.md CONTRIBUTING.md README.md SCOPE.md VERSIONING.md GOALS.md; do
   if [[ -f "$md" ]]; then
     rg_args+=("$md")
   fi

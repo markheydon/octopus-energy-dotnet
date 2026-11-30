@@ -12,7 +12,7 @@ Repeat this cycle until the review is clear of actionable findings:
    bash scripts/verify-no-em-dash.sh
    dotnet format OctopusEnergy.slnx --verify-no-changes
    dotnet build OctopusEnergy.slnx -c Release -warnaserror
-   dotnet test OctopusEnergy.slnx -c Release --no-build
+   dotnet test --solution OctopusEnergy.slnx -c Release --no-build
    ```
 
    Fix any failures before the next loop.

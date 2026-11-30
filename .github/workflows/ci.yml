@@ -60,7 +60,7 @@ jobs:
           dotnet clean OctopusEnergy.slnx
           dotnet restore OctopusEnergy.slnx
           dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror
-          dotnet test OctopusEnergy.slnx --no-build --configuration Release --report-trx --results-directory TestResults
+          dotnet test --solution OctopusEnergy.slnx --no-build --configuration Release --report-trx --results-directory TestResults
 
       - name: File-based app smoke (public products API)
         run: dotnet run samples/FileBasedProducts/ListProducts.cs --configuration Release

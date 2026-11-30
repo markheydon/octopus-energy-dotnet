@@ -153,7 +153,7 @@ When the user asks you to open a pull request (or a plan ends with that step), f
 bash scripts/verify-no-em-dash.sh
 dotnet format OctopusEnergy.slnx --verify-no-changes
 dotnet build OctopusEnergy.slnx -c Release -warnaserror
-dotnet test OctopusEnergy.slnx -c Release --no-build
+dotnet test --solution OctopusEnergy.slnx -c Release --no-build
 ```
 
 3. Update related docs, `plan/RELEASE.md` when public behaviour changes, and issue-linked acceptance criteria.
