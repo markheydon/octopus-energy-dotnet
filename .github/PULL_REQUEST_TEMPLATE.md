@@ -16,6 +16,7 @@ Describe what changed and why.
 - [ ] I reviewed related docs and updated them where needed
 - [ ] I kept changes scoped and avoided unrelated edits
 - [ ] I preserved label strategy alignment with [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md)
+- [ ] `bash scripts/verify-no-em-dash.sh` passes (or I deleted `.github/workflows/no-em-dash.yml` if this repo does not use that rule)
 - [ ] `dotnet format OctopusEnergy.slnx --verify-no-changes` passes (or I ran `dotnet format` and committed the result)
 - [ ] `dotnet clean` → `restore` → `build -warnaserror` → `test --no-build` passes for `OctopusEnergy.slnx` (Release)
 - [ ] I did not commit API keys, JWTs, or live account identifiers

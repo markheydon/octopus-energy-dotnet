@@ -55,12 +55,12 @@ services.AddOctopusEnergyClient(options =>
 });
 ```
 
-`AddOctopusEnergyClient` registers a named `HttpClient`, attaches `OctopusEnergyClientHandler` when `ApiKey` is set (handler carries auth), and exposes `IOctopusEnergyClient` as a singleton. The same `ApiKey` also initialises GraphQL-backed services on the client — do not register a different key on another handler for that named client.
+`AddOctopusEnergyClient` registers a named `HttpClient`, attaches `OctopusEnergyClientHandler` when `ApiKey` is set (handler carries auth), and exposes `IOctopusEnergyClient` as a singleton. The same `ApiKey` also initialises GraphQL-backed services on the client - do not register a different key on another handler for that named client.
 
 Optional `OctopusEnergyClientOptions` members:
 
-- `HttpClientName` — defaults to `OctopusEnergy`; must match if other code resolves the same named client from the factory.
-- `RetryOptions` — HTTP 429/503 retry for REST calls (defaults to SDK retry policy). Set `OctopusEnergyRetryOptions.Disabled` when your host already retries — see [error handling](error-handling.md#rate-limiting-and-retries).
+- `HttpClientName` - defaults to `OctopusEnergy`; must match if other code resolves the same named client from the factory.
+- `RetryOptions` - HTTP 429/503 retry for REST calls (defaults to SDK retry policy). Set `OctopusEnergyRetryOptions.Disabled` when your host already retries - see [error handling](error-handling.md#rate-limiting-and-retries).
 
 ### Manual registration
 
@@ -148,8 +148,8 @@ See also [pagination](pagination.md#supplying-your-own-httpclient).
 - Store keys in environment variables, user secrets, or your host's secret manager.
 - Custom `HttpClient` handlers, logging middleware, or diagnostic tools may capture the `Authorization` header. Review anything that logs outbound HTTP requests before enabling it in production.
 
-From NuGet **1.2.0** (milestone **v1.2**), an authenticated `OctopusEnergyClient` exchanges your dashboard API key for a Kraken JWT internally (`obtainKrakenToken` with `APIKey` only) on the first GraphQL-backed call that needs it — not when you construct the client. Callers still construct the client with HTTP Basic semantics only; you do not obtain or attach GraphQL tokens yourself. Package **1.1.0** on nuget.org does not include these accessors. See [coding notes §3](https://github.com/markheydon/octopus-energy-dotnet/blob/main/docs/planning/coding-notes.md) for the verified `Authorization` header scheme.
+From NuGet **1.2.0** (milestone **v1.2**), an authenticated `OctopusEnergyClient` exchanges your dashboard API key for a Kraken JWT internally (`obtainKrakenToken` with `APIKey` only) on the first GraphQL-backed call that needs it - not when you construct the client. Callers still construct the client with HTTP Basic semantics only; you do not obtain or attach GraphQL tokens yourself. Package **1.1.0** on nuget.org does not include these accessors. See [coding notes §3](https://github.com/markheydon/octopus-energy-dotnet/blob/main/docs/planning/coding-notes.md) for the verified `Authorization` header scheme.
 
-Public GraphQL-backed operations include `client.Viewer`, `client.RateLimits`, `client.MeterReadings`, `client.AccountBilling`, `client.Devices`, `client.SmartMeterTelemetry`, `client.Octoplus`, and `client.ProductSwitch` — see [REST and GraphQL](../explanation/rest-and-graphql.md) and [API coverage](../reference/api-coverage.md). How-tos: [account billing](account-billing.md), [devices](devices.md), [smart-meter telemetry](smart-meter-telemetry.md), [Octoplus](octoplus.md), [product switch](product-switch.md), and [meter readings](meter-readings.md).
+Public GraphQL-backed operations include `client.Viewer`, `client.RateLimits`, `client.MeterReadings`, `client.AccountBilling`, `client.Devices`, `client.SmartMeterTelemetry`, `client.Octoplus`, and `client.ProductSwitch` - see [REST and GraphQL](../explanation/rest-and-graphql.md) and [API coverage](../reference/api-coverage.md). How-tos: [account billing](account-billing.md), [devices](devices.md), [smart-meter telemetry](smart-meter-telemetry.md), [Octoplus](octoplus.md), [product switch](product-switch.md), and [meter readings](meter-readings.md).
 
 See [coding notes](https://github.com/markheydon/octopus-energy-dotnet/blob/main/docs/planning/coding-notes.md) (section 3, REST).

@@ -9,6 +9,15 @@ When in doubt, follow this file. To change a convention, update it and add an AD
 
 ---
 
+## Target framework
+
+- Shipped SDK **`net8.0;net10.0`** on `OctopusEnergy.Client`; pin the SDK band in `global.json` with `rollForward: latestPatch`.
+- CI installs .NET 8 and 10 SDKs so both targets build.
+- Sample and test projects target `net10.0` unless you need otherwise.
+- See [docs/contributing-setup.md](docs/contributing-setup.md) for local setup.
+
+---
+
 ## Project Structure
 
 ```
@@ -88,6 +97,13 @@ Place every **public** type in the `OctopusEnergy.Client` namespace at the proje
 
 ---
 
+## Documentation
+
+- UK English in docs and comments.
+- Do not use the em dash (Unicode U+2014) in user-facing text, code comments, or documentation in product scope (`src/`, `tests/`, `samples/`, `docs/`, `adr/`, and related root markdown). Use spaced ASCII hyphen ` - ` for prose breaks; use a single `-` for empty or missing UI values (for example table placeholders). Run [`scripts/verify-no-em-dash.sh`](scripts/verify-no-em-dash.sh) before large doc edits. To drop the CI check, delete [`.github/workflows/no-em-dash.yml`](.github/workflows/no-em-dash.yml) or run [`scripts/remove-no-em-dash-ci.sh`](scripts/remove-no-em-dash-ci.sh).
+
+---
+
 ## Patterns in Use
 
 - **Client + Services** - one `OctopusEnergyClient` with discoverable resources.
@@ -130,6 +146,7 @@ Place every **public** type in the `OctopusEnergy.Client` namespace at the proje
 
 | Date | Change | Reason |
 |---|---|---|
+| 30 November 2026 | Target framework, Documentation (em dash), template sync | dotnet-api-client-template alignment |
 | 8 November 2026 | GraphQL list patterns bullet; link ADR-0002 | Goals review follow-up |
 | 8 November 2026 | Add RateLimits to project tree | Goals review follow-up |
 | 7 November 2026 | Extend project tree (Consumption, Industry, TariffRates, samples) | Goals review doc drift (#20 groundwork) |

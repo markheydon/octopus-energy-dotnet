@@ -4,32 +4,30 @@
 
 Repeat this cycle until the review is clear of actionable findings:
 
-1. **Review** — In a **new subagent** (Task), read and follow [.agents/skills/code-review/SKILL.md](../../.agents/skills/code-review/SKILL.md). Use the default diff (merge-base with the repository default branch, including committed, staged, and unstaged work) unless the user scoped the run differently. The subagent must return findings only; it must not implement fixes.
-2. **Fix** — In this session, implement every finding you agree with using minimal, convention-matching diffs. Skip nits you would not block merge on; note them briefly if useful.
-3. **Verify** — From the repo root, follow the Release gate in [docs/contributing-setup.md](../../docs/contributing-setup.md):
+1. **Review** - In a **new subagent** (Task), read and follow [.agents/skills/code-review/SKILL.md](../../.agents/skills/code-review/SKILL.md). Use the default diff (merge-base with the repository default branch, including committed, staged, and unstaged work) unless the user scoped the run differently. The subagent must return findings only; it must not implement fixes.
+2. **Fix** - In this session, implement every finding you agree with using minimal, convention-matching diffs. Skip nits you would not block merge on; note them briefly if useful.
+3. **Verify** - From the repo root, run per [AGENTS.md](../../AGENTS.md):
 
-   ```shell
+   ```bash
+   bash scripts/verify-no-em-dash.sh
    dotnet format OctopusEnergy.slnx --verify-no-changes
-   dotnet clean OctopusEnergy.slnx
-   dotnet restore OctopusEnergy.slnx
-   dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror
-   dotnet test OctopusEnergy.slnx --no-build --configuration Release
+   dotnet build OctopusEnergy.slnx -c Release -warnaserror
+   dotnet test OctopusEnergy.slnx -c Release --no-build
    ```
 
    Fix any failures before the next loop.
+4. **Commit** - When a loop produced code changes, create a commit with a message that reflects the review fixes (invoking this command counts as explicit permission to commit).
 
-4. **Commit** — When a loop produced code changes, create a commit with a message that reflects the review fixes (invoking this command counts as explicit permission to commit).
+Start the next loop only after steps 2-4 are done (or step 1 returned no significant issues).
 
-Start the next loop only after steps 2–4 are done (or step 1 returned no significant issues).
+Do **not** substitute Bugbot (`/review-bugbot`) or security (`/review-security`) subagent reviews for this loop unless the user asks; the code-review skill describes when to use those instead.
 
-This command is for general code review. Do not substitute a security or project-goals audit for it unless the user asks.
-
-Do **not** substitute `goals-review` for this loop unless the user asks; use [goals-review.md](./goals-review.md) when the question is G1–G6 alignment or List API inventory drift.
+Do **not** substitute `goals-review` for this loop unless the user asks; use [do-goals-review.md](./do-goals-review.md) when the question is G1-G6 alignment or List API inventory drift.
 
 ## Stop condition
 
-- **All clear** — The code-review skill reports no significant issues (explicit all-clear). If there is an open PR for this branch, check its CI, conflicts, and outstanding human review feedback against [CONTRIBUTING.md](../../CONTRIBUTING.md) and [.github/PULL_REQUEST_TEMPLATE.md](../../.github/PULL_REQUEST_TEMPLATE.md).
-- **Cap** — After **6** complete review cycles, stop. Summarise remaining findings, what you fixed, and whether continuing the loop is worthwhile or accepting the current state is reasonable.
+- **All clear** - The code-review skill reports no significant issues (explicit all-clear). Then: if there is an open PR for this branch, push and work it until merge-ready (CI green, conflicts resolved, review feedback addressed) per [plan/PULL_REQUEST_POLICY.md](../../plan/PULL_REQUEST_POLICY.md).
+- **Cap** - After **6** complete review cycles, stop. Summarise remaining findings, what you fixed, and whether continuing the loop is worthwhile or accepting the current state is reasonable.
 
 ## Isolation
 

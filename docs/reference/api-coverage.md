@@ -35,7 +35,7 @@ How-to guides: [consumption](../how-to/consumption.md), [tariff rates](../how-to
 
 ## v1.2 GraphQL (shipped in NuGet 1.2.0)
 
-Curated GraphQL customer operations (milestone **v1.2**) are listed in [SCOPE.md](../../SCOPE.md). They ship on NuGet **1.2.0** and later — see [release labels](../../VERSIONING.md#release-labels-quick-reference) and [plan/RELEASE.md](../../plan/RELEASE.md#120--graphql-customer-extras-9-november-2026).
+Curated GraphQL customer operations (milestone **v1.2**) are listed in [SCOPE.md](../../SCOPE.md). They ship on NuGet **1.2.0** and later - see [release labels](../../VERSIONING.md#release-labels-quick-reference) and [plan/RELEASE.md](../../plan/RELEASE.md#120--graphql-customer-extras-9-november-2026).
 
 **NuGet vs REST-only:** Package **1.1.0** is REST-only. **1.2.0** and later add the GraphQL-backed accessors below on the same client. Pin **1.1.0** when you do not need GraphQL.
 
@@ -61,27 +61,27 @@ Runtime allow-list (8 November 2026): [graphql-customer-allow-list.md](../planni
 | Area | Allow-list status | Public SDK |
 |---|---|---|
 | `viewer` / multi-account | Allowed | Implemented (`ViewerService`) |
-| `account` (minimal GraphQL projection) | Allowed | **Not a separate public service** — use REST `Accounts.GetAsync`. A dedicated GraphQL account projection remains optional future work (#23). |
-| Account meter discovery (GraphQL fields) | Allowed | **Not a separate public service** — MPAN, MPRN, and serials from REST `Accounts.GetAsync` today. GraphQL-only discovery fields are optional future work (#23). |
-| `account` → `bills` | Allowed | Implemented (#23, billing — `AccountBilling.ListBillsPageAsync`) |
-| `account` → `transactions` | Allowed | Implemented (#23, billing — `AccountBilling.ListTransactionsPageAsync`) |
-| `account` → `payments` | Allowed | Implemented (#23, billing — `AccountBilling.ListPaymentsPageAsync`) |
+| `account` (minimal GraphQL projection) | Allowed | **Not a separate public service** - use REST `Accounts.GetAsync`. A dedicated GraphQL account projection remains optional future work (#23). |
+| Account meter discovery (GraphQL fields) | Allowed | **Not a separate public service** - MPAN, MPRN, and serials from REST `Accounts.GetAsync` today. GraphQL-only discovery fields are optional future work (#23). |
+| `account` → `bills` | Allowed | Implemented (#23, billing - `AccountBilling.ListBillsPageAsync`) |
+| `account` → `transactions` | Allowed | Implemented (#23, billing - `AccountBilling.ListTransactionsPageAsync`) |
+| `account` → `payments` | Allowed | Implemented (#23, billing - `AccountBilling.ListPaymentsPageAsync`) |
 | Electricity meter reading mutation | Allowed (mutation) | Implemented (`MeterReadings.CreateElectricityAsync`) |
-| Gas meter reading mutation | Not probed — **deferred** until a gas-capable dashboard key (schema + fixtures only today) | Implemented (`MeterReadings.CreateGasAsync`, #99); allow-list row unchanged until live re-probe |
-| `devices(accountNumber)` | Allowed (empty on probe account) | Implemented (#25 — `Devices.ListDevicesAsync`) |
-| `flexPlannedDispatches` | Allowed when entitled (`KT-CT-1111` without enrolled device) | Implemented (#25 — `Devices.ListFlexPlannedDispatchesAsync`) |
-| `smartMeterTelemetry` | Allowed when entitled (`KT-CT-1111` without EUI64) | Implemented (#26 — `SmartMeterTelemetry.GetTelemetryAsync`, `ListSmartDevicesAsync`) |
-| `loyaltyPointsBalance` | Denied unentitled (`KT-CT-1111` on probe account) | Implemented (#27 — `Octoplus.GetLoyaltyPointsBalanceAsync`) |
-| `loyaltyPointLedgers` | Denied unentitled (expected on probe account) | Implemented (#27 — `Octoplus.ListLoyaltyPointLedgersAsync`) |
-| `octoplusAccountInfo` | Allowed when entitled | Implemented (#27 — `Octoplus.GetAccountInfoAsync`) |
-| `wheelOfFortuneSpins` | Allowed when entitled (deprecated field) | Implemented (#27 — `Octoplus.GetWheelOfFortuneSpinsAsync`) |
-| `joinOctoplusCampaign` | Allowed (mutation) | Implemented (#27 — `Octoplus.JoinCampaignAsync`) |
-| `redeemLoyaltyPointsForAccountCredit` | Allowed (mutation) | Implemented (#27 — `Octoplus.RedeemPointsForAccountCreditAsync`) |
-| `savingSessions` / join (backend host) | Not on public GraphQL schema | Out of scope — see allow-list |
-| `initiateProductSwitch` | Allowed (mutation) | Implemented (#28 — `ProductSwitch.InitiateAsync`) |
+| Gas meter reading mutation | Not probed - **deferred** until a gas-capable dashboard key (schema + fixtures only today) | Implemented (`MeterReadings.CreateGasAsync`, #99); allow-list row unchanged until live re-probe |
+| `devices(accountNumber)` | Allowed (empty on probe account) | Implemented (#25 - `Devices.ListDevicesAsync`) |
+| `flexPlannedDispatches` | Allowed when entitled (`KT-CT-1111` without enrolled device) | Implemented (#25 - `Devices.ListFlexPlannedDispatchesAsync`) |
+| `smartMeterTelemetry` | Allowed when entitled (`KT-CT-1111` without EUI64) | Implemented (#26 - `SmartMeterTelemetry.GetTelemetryAsync`, `ListSmartDevicesAsync`) |
+| `loyaltyPointsBalance` | Denied unentitled (`KT-CT-1111` on probe account) | Implemented (#27 - `Octoplus.GetLoyaltyPointsBalanceAsync`) |
+| `loyaltyPointLedgers` | Denied unentitled (expected on probe account) | Implemented (#27 - `Octoplus.ListLoyaltyPointLedgersAsync`) |
+| `octoplusAccountInfo` | Allowed when entitled | Implemented (#27 - `Octoplus.GetAccountInfoAsync`) |
+| `wheelOfFortuneSpins` | Allowed when entitled (deprecated field) | Implemented (#27 - `Octoplus.GetWheelOfFortuneSpinsAsync`) |
+| `joinOctoplusCampaign` | Allowed (mutation) | Implemented (#27 - `Octoplus.JoinCampaignAsync`) |
+| `redeemLoyaltyPointsForAccountCredit` | Allowed (mutation) | Implemented (#27 - `Octoplus.RedeemPointsForAccountCreditAsync`) |
+| `savingSessions` / join (backend host) | Not on public GraphQL schema | Out of scope - see allow-list |
+| `initiateProductSwitch` | Allowed (mutation) | Implemented (#28 - `ProductSwitch.InitiateAsync`) |
 | `rateLimitInfo` | Allowed | Implemented (`client.RateLimits`) |
 | `readingConsentGranularity` | Allowed | Implemented (`MeterReadings.GetReadingConsentGranularityAsync`, #100) |
-| `trackerTariffDailyPricing` | Not on public developer reference | **No public SDK** — use REST tracker URLs or tariff rate lists ([coding notes](../planning/coding-notes.md#9-agile-go-tracker)) |
+| `trackerTariffDailyPricing` | Not on public developer reference | **No public SDK** - use REST tracker URLs or tariff rate lists ([coding notes](../planning/coding-notes.md#9-agile-go-tracker)) |
 
 Keep this table aligned with [SCOPE.md](../../SCOPE.md), [plan/RELEASE.md](../../plan/RELEASE.md), and the [GraphQL customer allow-list](../planning/graphql-customer-allow-list.md) (probe matrix is authoritative for **Allow-list status**). Update both documents in the same change when re-probing or shipping public GraphQL methods.
 

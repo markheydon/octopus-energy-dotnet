@@ -8,9 +8,9 @@ You need device ids and planned charge or discharge slots without authoring Grap
 
 ## Prerequisites
 
-- NuGet **1.2.x** or a build from `main` (not package **1.1.0**) — [API coverage](../reference/api-coverage.md)
-- Dashboard API key — see [authentication](authentication.md)
-- Account number — see [accounts](accounts.md) or `client.Viewer` when you do not have one yet
+- NuGet **1.2.x** or a build from `main` (not package **1.1.0**) - [API coverage](../reference/api-coverage.md)
+- Dashboard API key - see [authentication](authentication.md)
+- Account number - see [accounts](accounts.md) or `client.Viewer` when you do not have one yet
 - Enrolled SmartFlex hardware on the account (otherwise `devices` returns an empty list)
 
 ## List devices
@@ -34,7 +34,7 @@ foreach (SmartFlexDevice device in devices)
 }
 ```
 
-An empty list means the account has no SmartFlex devices registered — not an error.
+An empty list means the account has no SmartFlex devices registered - not an error.
 
 ## Planned dispatches
 

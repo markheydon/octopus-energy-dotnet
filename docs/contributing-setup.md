@@ -17,24 +17,20 @@ CI installs `8.0.x` and `10.0.x`.
 dotnet --list-sdks
 ```
 
-[global.json](../global.json) pins SDK `10.0.300` with `rollForward: latestFeature`.
+[global.json](../global.json) requires SDK `10.0.100` or newer with `rollForward: latestPatch` (CI and dev containers install the current `10.0.x` patch).
 
 ## Clone and build
 
 ```bash
 git clone https://github.com/markheydon/octopus-energy-dotnet.git
 cd octopus-energy-dotnet
-dotnet clean OctopusEnergy.slnx && \
-dotnet restore OctopusEnergy.slnx && \
-dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserror && \
-dotnet test OctopusEnergy.slnx --no-build --configuration Release
-```
-
-Warnings fail the build.
-
-```bash
+bash scripts/verify-no-em-dash.sh
 dotnet format OctopusEnergy.slnx --verify-no-changes
+dotnet build OctopusEnergy.slnx -c Release -warnaserror
+dotnet test OctopusEnergy.slnx -c Release --no-build
 ```
+
+Warnings fail the build (`TreatWarningsAsErrors` in [`Directory.Build.props`](../Directory.Build.props)).
 
 ## Recorded HTTP fixtures
 

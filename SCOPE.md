@@ -3,7 +3,7 @@
 **Project:** OctopusEnergy.Client
 **Last updated:** 7 November 2026
 
-Release naming: GitHub milestones (**v1.0**, **v1.1**, **v1.2**) and NuGet **1.x** are what most readers need. The GraphQL section below was historically labelled SCOPE phase **v2** — see [release labels](VERSIONING.md#release-labels-quick-reference).
+Release naming: GitHub milestones (**v1.0**, **v1.1**, **v1.2**) and NuGet **1.x** are what most readers need. The GraphQL section below was historically labelled SCOPE phase **v2** - see [release labels](VERSIONING.md#release-labels-quick-reference).
 
 ---
 

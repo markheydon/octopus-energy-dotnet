@@ -67,7 +67,7 @@ See [error handling](error-handling.md).
 
 ## Related
 
-- [Tariff codes and GSP](tariff-codes.md) — parse tariff codes and map `_C` ↔ `C`
-- [Products catalogue](products.md) — load tariffs by GSP
-- [Account detail](accounts.md) — full account, meter, and agreement data
+- [Tariff codes and GSP](tariff-codes.md) - parse tariff codes and map `_C` ↔ `C`
+- [Products catalogue](products.md) - load tariffs by GSP
+- [Account detail](accounts.md) - full account, meter, and agreement data
 - [API coverage](../reference/api-coverage.md)
