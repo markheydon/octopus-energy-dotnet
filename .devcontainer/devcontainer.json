@@ -15,18 +15,11 @@
     "memory": "8gb",
     "storage": "32gb"
   },
-  "containerEnv": {
-    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
-    "DOTNET_NOLOGO": "1",
-    "NUGET_XMLDOC_MODE": "skip"
-  },
   "remoteEnv": {
     "GH_TOKEN": "${localEnv:GH_TOKEN}",
     "GH_HOST": "github.com",
     "CURSOR_API_KEY": "${localEnv:CURSOR_API_KEY}"
   },
-  "remoteUser": "vscode",
-  "postCreateCommand": "dotnet --info && dotnet restore OctopusEnergy.slnx",
   "customizations": {
     "vscode": {
       "settings": {
@@ -35,12 +28,7 @@
       },
       "extensions": [
         "ms-dotnettools.csdevkit",
-        "ms-dotnettools.csharp",
-        "ms-dotnettools.vscode-dotnet-runtime",
-        "github.vscode-pull-request-github",
-        "GitHub.vscode-github-actions",
-        "editorconfig.editorconfig",
-        "streetsidesoftware.code-spell-checker"
+        "github.vscode-pull-request-github"
       ]
     }
   }
