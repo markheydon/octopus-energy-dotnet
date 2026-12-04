@@ -60,7 +60,7 @@ Do not put API keys in the repo. CI uses recorded fixtures only. Optional live c
 
 ### Solo Vault (optional)
 
-In the Dev Container (or anywhere `sv` and `az` are installed), [`solo-vault.json`](../solo-vault.json) maps `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` to Azure Key Vault secret names. From the repository root:
+In the Dev Container (or anywhere `sv` and `az` are installed), [`solo-vault.json`](../solo-vault.json) maps `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` to Azure Key Vault secret names. The checked-in `vault` name targets the maintainer's Key Vault; forks and other contributors should replace `vault` (and secret name mappings if needed) or skip `sv` and export variables manually. From the repository root:
 
 ```bash
 az account show || az login
