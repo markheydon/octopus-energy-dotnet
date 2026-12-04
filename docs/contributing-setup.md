@@ -21,7 +21,7 @@ dotnet --list-sdks
 
 ## Dev Container (optional)
 
-Open the repository in the [Dev Container](../.devcontainer/devcontainer.json) for .NET 10 and 8, GitHub CLI, and agent tooling.
+Open the repository in the [Dev Container](../.devcontainer/devcontainer.json) for .NET 10 and 8, GitHub CLI, Azure CLI, Solo Dev Vault (`sv`), and agent tooling. See [.devcontainer/README.md](../.devcontainer/README.md).
 
 `remoteEnv` can forward **`GH_TOKEN`** and **`CURSOR_API_KEY`** from your host for GitHub CLI and Cursor CLI inside the container. Set them only in your local environment; never commit tokens or keys to the repository.
 
@@ -57,6 +57,24 @@ See [Fixtures/README.md](../tests/OctopusEnergy.Client.Tests/TestSupport/Fixture
 ## Live API keys
 
 Do not put API keys in the repo. CI uses recorded fixtures only. Optional live checks must be local and opt-in.
+
+### Solo Vault (optional)
+
+In the Dev Container (or anywhere `sv` and `az` are installed), [`solo-vault.json`](../solo-vault.json) maps `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` to Azure Key Vault secret names. From the repository root:
+
+```bash
+az account show || az login
+sv run dotnet run --project samples/ProductsConsole
+```
+
+For opt-in live xUnit tests, set the enable flag in the shell (it is not a vault secret):
+
+```bash
+OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1 sv run dotnet test tests/OctopusEnergy.Client.Tests/OctopusEnergy.Client.Tests.csproj \
+  -c Release --filter "FullyQualifiedName~LiveGraphQlAllowListProbeTests"
+```
+
+Without Solo Vault, export `OCTOPUS_ENERGY_API_KEY` (and optional account number) manually as below.
 
 Set `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` to run live xUnit smoke tests under
 `tests/OctopusEnergy.Client.Tests/Live/`. They remain skipped in CI.

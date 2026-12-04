@@ -66,6 +66,12 @@ export OCTOPUS_ENERGY_ACCOUNT_NUMBER="A-12345678"
 dotnet run --project samples/ProductsConsole
 ```
 
+In the Dev Container with [Solo Vault](../solo-vault.json) (`az login` required):
+
+```bash
+sv run dotnet run --project samples/ProductsConsole
+```
+
 PowerShell:
 
 ```powershell
