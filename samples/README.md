@@ -66,6 +66,15 @@ export OCTOPUS_ENERGY_ACCOUNT_NUMBER="A-12345678"
 dotnet run --project samples/ProductsConsole
 ```
 
+In the Dev Container with [Solo Dev Vault](../solo-vault.json) (`az login` required):
+
+```bash
+az account show || az login
+sv run dotnet run --project samples/ProductsConsole
+```
+
+The checked-in `vault` in `solo-vault.json` targets the maintainer's Key Vault. Forks should replace `vault` (and secret mappings if needed) or export environment variables manually. See [contributor setup - Solo Vault](../docs/contributing-setup.md#solo-vault-optional).
+
 PowerShell:
 
 ```powershell

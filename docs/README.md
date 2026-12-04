@@ -6,6 +6,16 @@ Unofficial .NET SDK for the Octopus Energy **customer** APIs. These pages help y
 
 **New here?** Start with [Getting started](tutorial/getting-started.md).
 
+## Contributors
+
+These pages are for people **building and changing** the SDK, not for NuGet consumers only.
+
+| Topic | What it covers |
+|---|---|
+| [Contributor setup](contributing-setup.md) | SDKs, build, test, HTTP fixtures, optional live API checks |
+| [Dev Container](../.devcontainer/README.md) | Optional in-container toolchain (Azure CLI, Solo Dev Vault, Cursor CLI) |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | Issues, branches, and pull request expectations |
+
 ## Guides
 
 | Topic | What it covers |

@@ -3,7 +3,7 @@
 # Conventions
 
 **Project:** OctopusEnergy.Client
-**Last updated:** 8 November 2026
+**Last updated:** 4 December 2026
 
 When in doubt, follow this file. To change a convention, update it and add an ADR for significant architecture changes.
 
@@ -14,7 +14,7 @@ When in doubt, follow this file. To change a convention, update it and add an AD
 - Shipped SDK **`net8.0;net10.0`** on `OctopusEnergy.Client`; pin the SDK band in `global.json` with `rollForward: latestPatch`.
 - CI installs .NET 8 and 10 SDKs so both targets build.
 - Sample and test projects target `net10.0` unless you need otherwise.
-- See [docs/contributing-setup.md](docs/contributing-setup.md) for local setup.
+- See [docs/contributing-setup.md](docs/contributing-setup.md) for local setup (optional [Dev Container](.devcontainer/README.md) and Solo Vault for live smoke).
 
 ---
 

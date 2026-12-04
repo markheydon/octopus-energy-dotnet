@@ -71,7 +71,7 @@ dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserro
 dotnet test --solution OctopusEnergy.slnx --no-build --configuration Release
 ```
 
-Contributor setup: [docs/contributing-setup.md](docs/contributing-setup.md). For a local live API smoke check, see [samples/](samples/).
+Contributor setup: [docs/contributing-setup.md](docs/contributing-setup.md) (optional [Dev Container](.devcontainer/README.md) and [Solo Vault](docs/contributing-setup.md#solo-vault-optional) for live smoke). See [samples/](samples/) for the Products console checklist.
 
 ## Contributing
 

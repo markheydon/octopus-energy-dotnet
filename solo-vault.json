@@ -1,0 +1,7 @@
+{
+  "vault": "kv-mheydon1973-misc",
+  "environment": {
+    "OCTOPUS_ENERGY_API_KEY": "octopus-energy-api-key",
+    "OCTOPUS_ENERGY_ACCOUNT_NUMBER": "octopus-energy-account-number"
+  }
+}
