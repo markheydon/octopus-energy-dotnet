@@ -19,6 +19,7 @@ Use the repository templates (bug, feature, chore, story).
 
 - Check [docs/](docs/README.md).
 - Check [README.md](README.md) and [VERSIONING.md](VERSIONING.md).
+- Building from source or running live smoke locally: [contributor setup](docs/contributing-setup.md) and [samples/README.md](samples/README.md).
 - Search existing issues and discussions.
 - For upstream behaviour, check [Octopus API docs](https://docs.octopus.energy/) and the [GraphQL IDE](https://api.octopus.energy/v1/graphql/).
 

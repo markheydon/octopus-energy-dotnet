@@ -23,6 +23,8 @@ For setup and usage questions, use [GitHub Discussions](https://github.com/markh
 
 See **[docs/contributing-setup.md](docs/contributing-setup.md)**.
 
+Optional: open the repository in the [Dev Container](.devcontainer/README.md) and use [Solo Vault](docs/contributing-setup.md#solo-vault-optional) (`sv` plus `az login`) for local live API smoke. Never commit dashboard API keys; forks should point [`solo-vault.json`](solo-vault.json) at their own Key Vault or export variables manually.
+
 Requirements:
 
 - .NET 8.0 SDK and runtime (`net8.0` target).

@@ -79,23 +79,25 @@ Without Solo Vault, export `OCTOPUS_ENERGY_API_KEY` (and optional account number
 Set `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` to run live xUnit smoke tests under
 `tests/OctopusEnergy.Client.Tests/Live/`. They remain skipped in CI.
 
-To regenerate the v1.2 GraphQL customer allow-list matrix (issue #21), run:
+To regenerate the v1.2 GraphQL customer allow-list matrix (issue #21), run with Solo Vault:
 
 ```bash
-export OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1
-export OCTOPUS_ENERGY_API_KEY='…'
-dotnet test tests/OctopusEnergy.Client.Tests/OctopusEnergy.Client.Tests.csproj \
+OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1 sv run dotnet test tests/OctopusEnergy.Client.Tests/OctopusEnergy.Client.Tests.csproj \
   -c Release --filter "FullyQualifiedName~LiveGraphQlAllowListProbeTests" \
   --output detailed
 ```
+
+Without `sv`, export `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` and `OCTOPUS_ENERGY_API_KEY` manually, then use the same `dotnet test` command.
 
 Results belong in [docs/planning/graphql-customer-allow-list.md](planning/graphql-customer-allow-list.md) (redacted). See `AllowListProbeQueries` for probe documents.
 
 To smoke-test the SDK against the live UK API without xUnit, run the [products console sample](../samples/README.md):
 
 ```bash
-dotnet run --project samples/ProductsConsole
+sv run dotnet run --project samples/ProductsConsole
 ```
+
+Or export `OCTOPUS_ENERGY_API_KEY` (and optional account number) and run `dotnet run --project samples/ProductsConsole`.
 
 Set `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` for authenticated smoke (account, consumption, viewer, rate limits, meter reading queries, account billing, devices, telemetry, and Octoplus when the account has the right data). Set `OCTOPUS_ENERGY_ENABLE_METER_READING_MUTATIONS=1` to opt in to electricity and gas meter reading mutations. Public catalogue, tariff rates, and industry lookups run without a key. See [samples/README.md](../samples/README.md) for the full checklist and environment variables.
 

@@ -13,7 +13,7 @@ az account show   # if this fails, run az login
 sv run dotnet run --project samples/ProductsConsole
 ```
 
-`sv` fetches dashboard API values from Azure Key Vault; you need `az login` and permission to read that vault. Coding agents should ask you to sign in rather than requesting API keys in chat. Contributors without vault access can set environment variables manually (see [contributing setup](../docs/contributing-setup.md#live-api-keys)).
+`sv` fetches dashboard API values from Azure Key Vault; you need `az login` and permission to read that vault. Coding agents should ask you to sign in rather than requesting API keys in chat. The checked-in vault name in [`solo-vault.json`](../solo-vault.json) is maintainer-specific; forks should replace it or skip `sv` (see [Solo Vault](../docs/contributing-setup.md#solo-vault-optional)). Contributors without any vault access can set environment variables manually (see [contributing setup](../docs/contributing-setup.md#live-api-keys)).
 
 ## Host secrets (optional)
 
