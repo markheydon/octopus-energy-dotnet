@@ -85,6 +85,25 @@ public sealed class ViewerServiceTests
     }
 
     [Fact]
+    public async Task GetViewerAsync_WhenSecondPortfolioOnPageNeedsAccountsPagination_UsesPriorEdgeCursorAsAnchor()
+    {
+        QueuedHttpMessageHandler handler = new();
+        handler.Enqueue(HttpStatusCode.OK, FixtureFile.Read("graphql-obtain-token.json"));
+        handler.Enqueue(HttpStatusCode.OK, FixtureFile.Read("graphql-viewer-two-portfolios-single-page.json"));
+        handler.Enqueue(HttpStatusCode.OK, FixtureFile.Read("graphql-viewer-portfolio2-accounts-page-2.json"));
+
+        using HttpClient httpClient = new(handler) { BaseAddress = new Uri("https://api.example.test/v1/") };
+        using OctopusEnergyClient client = new("test-api-key", httpClient);
+
+        ViewerDetail viewer = await client.Viewer.GetViewerAsync(CancellationToken.None);
+
+        Assert.Equal(["A-P1-ONLY", "A-P2-PAGE1", "A-P2-PAGE2"], viewer.AccountNumbers);
+        Assert.Equal(3, handler.SentRequests.Count);
+        Assert.Contains("portfolio-edge-1", handler.SentRequestBodies[2], StringComparison.Ordinal);
+        Assert.Contains("accounts-p2-page1-end", handler.SentRequestBodies[2], StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task GetViewerAsync_WhenConnectionsHaveNextPage_FollowsUntilExhausted()
     {
         QueuedHttpMessageHandler handler = new();

@@ -1,0 +1,45 @@
+{
+  "data": {
+    "viewer": {
+      "id": "viewer-id-redacted",
+      "accounts": [],
+      "portfolios": {
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "portfolio-page-end"
+        },
+        "edges": [
+          {
+            "cursor": "portfolio-edge-1",
+            "node": {
+              "accounts": {
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "accounts-p1-end"
+                },
+                "edges": [
+                  { "node": { "number": "A-P1-ONLY" } }
+                ]
+              }
+            }
+          },
+          {
+            "cursor": "portfolio-edge-2",
+            "node": {
+              "accounts": {
+                "pageInfo": {
+                  "hasNextPage": true,
+                  "endCursor": "accounts-p2-page1-end"
+                },
+                "edges": [
+                  { "node": { "number": "A-P2-PAGE1" } }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "errors": null
+}
