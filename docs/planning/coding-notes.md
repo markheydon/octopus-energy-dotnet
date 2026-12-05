@@ -207,7 +207,9 @@ REST account is enough for v1 if the caller supplies `account_number`. Discoveri
 
 ## 11. Testing
 
-No public sandbox. CI must use **recorded fixtures**. Optional live checks behind explicit env vars, never default-on, never commit keys. The [products console sample](../../samples/README.md) is the current local live smoke; it is not run in CI.
+No public sandbox. The default **CI** job ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)) must use **recorded fixtures** only. A separate [**Live API contract**](../../.github/workflows/live-api.yml) job (same-repo PRs, `main`, weekly schedule, manual dispatch) runs a narrow xUnit filter against the live UK API when repository secrets `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` are set. That job exercises shipped customer **reads** through the public client (`LiveShippedApiContractTests`), including the remaining Octoplus list, balance, and wheel-of-fortune queries (unentitled `KT-CT-1111` is allowed on the probe account), industry postcode GSP and MPAN meter-point lookups, plus public product list, product detail, one standing-charge page (`LiveProductsApiTests`), and token-header probes. It does not run meter-reading mutations, product switch, or the full allow-list matrix probe.
+
+Optional local live checks use `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1`, never default-on, never commit keys. The [products console sample](../../samples/README.md) is additional local smoke; it is not run in either CI job.
 
 The maintainer probe account has no gas meter, so `createGasMeterReading` allow-list verification is deferred. Gas SDK behaviour is covered by schema-aligned unit fixtures (#99). Re-probe when a gas-capable dashboard key or Octopus sandbox account is available - see [graphql-customer-allow-list.md](graphql-customer-allow-list.md) **Future testing**.
 

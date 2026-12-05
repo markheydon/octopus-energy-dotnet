@@ -56,7 +56,7 @@ See [Fixtures/README.md](../tests/OctopusEnergy.Client.Tests/TestSupport/Fixture
 
 ## Live API keys
 
-Do not put API keys in the repo. CI uses recorded fixtures only. Optional live checks must be local and opt-in.
+Do not put API keys in the repo. The default [**CI**](../.github/workflows/ci.yml) job uses recorded fixtures only. Optional live checks are opt-in locally; the upstream repository also runs a separate [**Live API contract**](../.github/workflows/live-api.yml) workflow when secrets are configured (see below).
 
 ### Solo Vault (optional)
 
@@ -77,7 +77,16 @@ OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1 sv run dotnet test tests/OctopusEnergy.Client
 Without Solo Vault, export `OCTOPUS_ENERGY_API_KEY` (and optional account number) manually as below.
 
 Set `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` to run live xUnit smoke tests under
-`tests/OctopusEnergy.Client.Tests/Live/`. They remain skipped in CI.
+`tests/OctopusEnergy.Client.Tests/Live/`. The default **CI** job still uses recorded fixtures only.
+
+**Live API contract CI** ([`live-api.yml`](../.github/workflows/live-api.yml)) runs on same-repo pull requests, `main`, a weekly schedule (Mondays 06:00 UTC), and manual dispatch. It needs repository secrets `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` (not committed). Fork pull requests skip that job because secrets are unavailable. Locally, run the same filter as CI:
+
+```bash
+OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1 sv run dotnet test tests/OctopusEnergy.Client.Tests/OctopusEnergy.Client.Tests.csproj \
+  -c Release --filter "FullyQualifiedName~LiveShippedApiContractTests|FullyQualifiedName~LiveProductsApiTests|FullyQualifiedName~LiveGraphQlTokenProbeTests"
+```
+
+`LiveShippedApiContractTests` exercises shipped customer **reads** through `OctopusEnergyClient` (viewer, rate limits, account, billing pages, devices, telemetry when present, industry GSP and MPAN lookups, consumption, Octoplus queries, and related paths). It fails on GraphQL document validation and other hard contract breaks (`LiveApiContractExceptionGate`); unentitled `KT-CT-1111` is tolerated where the test opts in (for example Octoplus and optional SmartFlex or Home Mini calls on the probe account). The probe account must expose a property postcode and an import electricity meter. It does **not** replace `LiveGraphQlAllowListProbeTests` for regenerating the allow-list matrix.
 
 To regenerate the v1.2 GraphQL customer allow-list matrix (issue #21), run with Solo Vault:
 

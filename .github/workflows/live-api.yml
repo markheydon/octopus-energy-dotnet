@@ -1,0 +1,71 @@
+name: Live API contract
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-api-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live-api:
+    name: Live API contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: >-
+      github.event_name == 'schedule'
+      || github.event_name == 'workflow_dispatch'
+      || github.event_name == 'push'
+      || (
+        github.event_name == 'pull_request'
+        && github.event.pull_request.head.repo.full_name == github.repository
+      )
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Require repository secrets
+        env:
+          OCTOPUS_ENERGY_API_KEY: ${{ secrets.OCTOPUS_ENERGY_API_KEY }}
+          OCTOPUS_ENERGY_ACCOUNT_NUMBER: ${{ secrets.OCTOPUS_ENERGY_ACCOUNT_NUMBER }}
+        run: |
+          if [ -z "$OCTOPUS_ENERGY_API_KEY" ]; then
+            echo "Repository secret OCTOPUS_ENERGY_API_KEY is not set."
+            exit 1
+          fi
+          if [ -z "$OCTOPUS_ENERGY_ACCOUNT_NUMBER" ]; then
+            echo "Repository secret OCTOPUS_ENERGY_ACCOUNT_NUMBER is not set."
+            exit 1
+          fi
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build and run live contract tests
+        env:
+          OCTOPUS_ENERGY_ENABLE_LIVE_TESTS: "1"
+          OCTOPUS_ENERGY_API_KEY: ${{ secrets.OCTOPUS_ENERGY_API_KEY }}
+          OCTOPUS_ENERGY_ACCOUNT_NUMBER: ${{ secrets.OCTOPUS_ENERGY_ACCOUNT_NUMBER }}
+        run: |
+          dotnet restore OctopusEnergy.slnx
+          dotnet build tests/OctopusEnergy.Client.Tests/OctopusEnergy.Client.Tests.csproj \
+            --no-restore --configuration Release -warnaserror
+          dotnet test tests/OctopusEnergy.Client.Tests/OctopusEnergy.Client.Tests.csproj \
+            --no-build --configuration Release \
+            --filter "FullyQualifiedName~LiveShippedApiContractTests|FullyQualifiedName~LiveProductsApiTests|FullyQualifiedName~LiveGraphQlTokenProbeTests"

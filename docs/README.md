@@ -12,7 +12,7 @@ These pages are for people **building and changing** the SDK, not for NuGet cons
 
 | Topic | What it covers |
 |---|---|
-| [Contributor setup](contributing-setup.md) | SDKs, build, test, HTTP fixtures, optional live API checks |
+| [Contributor setup](contributing-setup.md) | SDKs, build, test, HTTP fixtures, optional live API and contract CI |
 | [Dev Container](../.devcontainer/README.md) | Optional in-container toolchain (Azure CLI, Solo Dev Vault, Cursor CLI) |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Issues, branches, and pull request expectations |
 

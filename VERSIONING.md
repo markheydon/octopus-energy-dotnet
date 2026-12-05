@@ -64,7 +64,7 @@ GraphQL work (milestone **v1.2**, SCOPE phase **v2**) ships as NuGet `1.x` minor
 
 ## Criteria for First Stable 1.0.0
 
-1. [In Scope - v1.0](SCOPE.md) implemented and covered by tests (recorded fixtures; live tests optional and not in CI).
+1. [In Scope - v1.0](SCOPE.md) implemented and covered by tests (default CI uses recorded fixtures; optional live contract checks run in a separate maintainer workflow when secrets are set - see [contributing setup](docs/contributing-setup.md#live-api-keys)).
 2. Goals `G1`–`G6` in [GOALS.md](GOALS.md) met for the REST customer core.
 3. SDK used in at least one application owned by the author.
 4. No known breaking changes planned immediately.

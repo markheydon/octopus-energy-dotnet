@@ -54,7 +54,7 @@ For documentation-only or mixed changes, run `bash scripts/verify-no-em-dash.sh`
 - Follow `CONVENTIONS.md`.
 - Preserve backwards compatibility unless a breaking change is discussed.
 - Do not commit API keys, JWTs, or live account numbers in fixtures (redact).
-- Ensure CI is green before requesting final review.
+- Ensure CI is green before requesting final review. The default [CI workflow](.github/workflows/ci.yml) runs on all pull requests. The optional [Live API contract](.github/workflows/live-api.yml) workflow runs only on same-repo pull requests when repository secrets are set; fork pull requests rely on fixture-based CI only.
 
 ## Code of Conduct
 
