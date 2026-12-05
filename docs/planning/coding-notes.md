@@ -113,7 +113,7 @@ The authoritative runtime matrix is [graphql-customer-allow-list.md](graphql-cus
 
 Likely useful (high level):
 
-- `viewer` - discover accounts/portfolios so callers may omit `A-…`
+- `viewer` - discover direct accounts and portfolio-linked accounts through Relay `portfolios` / `accounts` connections; public API is singleton `GetViewerAsync` (cursors internal; see ADR-0002 DEC-004)
 - `account(accountNumber)` - large type; use a **default projection** under complexity 200
 - Meter `consumption` fields (`startAt` timezone **required**)
 - `devices`, `flexPlannedDispatches` (`plannedDispatches` deprecated; removal around January 2026)
@@ -199,7 +199,7 @@ Variable tariffs auto-extend. Fixed products fall back to variable at end of ter
 
 ## 10. Account shape
 
-`viewer` → portfolios → accounts → properties → electricity/gas meter points → meters (old and new serials) → agreements.
+`viewer` → `portfolios` (Relay) → `node.accounts` (Relay) → properties → electricity/gas meter points → meters (old and new serials) → agreements. The SDK merges account `number` values into `ViewerDetail.AccountNumbers`; REST `Accounts.GetAsync` still walks properties and meter points from a known `A-…`.
 
 REST account is enough for v1 if the caller supplies `account_number`. Discovering it without a bill is a v1.2 GraphQL `viewer` story.
 

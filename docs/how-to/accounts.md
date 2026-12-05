@@ -10,7 +10,7 @@ You have a dashboard API key. Use GraphQL viewer discovery when you do not yet h
 
 - Dashboard API key - see [authentication](authentication.md)
 - Account number in the form `A-12345678` (for REST fetch below)
-- **Viewer discovery** needs NuGet **1.2.x** or a build from `main` - not package **1.1.0** ([API coverage](../reference/api-coverage.md))
+- **Viewer discovery** needs NuGet **1.2.1** or later (or a build from `main` that includes issue #119). Package **1.2.0** rejects the viewer document at validation time when `portfolios` is selected. REST-only keys can stay on **1.1.0** ([API coverage](../reference/api-coverage.md)).
 
 ## Discover account numbers
 
@@ -42,6 +42,10 @@ else
     Console.WriteLine(viewer.AccountNumbers[0]);
 }
 ```
+
+`GetViewerAsync` merges numbers from direct `viewer.accounts` and from each portfolio's `accounts` connection: direct accounts first, then portfolio-only numbers, distinct in that order. The SDK does not choose a default account when the list has more than one entry.
+
+Relay pagination on `viewer.portfolios` and nested portfolio `accounts` runs inside `GetViewerAsync` until both connections are exhausted. You receive the full list in one call; you do not pass cursors. See [plan/RELEASE.md](../../plan/RELEASE.md#121---viewer-portfolio-relay-fix) for the **1.2.0** portfolio selection defect fixed in **1.2.1**.
 
 ## Fetch account detail
 
