@@ -45,19 +45,19 @@ Milestone v1.1. Hosting, testability, workflow helpers, consumption safety, API 
 - **Rate limits.** `RateLimits.GetRateLimitInfoAsync` now selects `remainingPoints` on `pointsAllowanceRateLimit` (the published schema field). Public `PointsAllowanceRateLimit.Remaining` is unchanged; only the wire field name was corrected.
 - **Home Mini telemetry.** The parameterless `SmartMeterTelemetry.GetTelemetryAsync` overload now sends a default one-hour UTC window at five-minute grouping so Kraken receives `start`, `end`, and `grouping` together (`KT-GB-4040` when they are omitted). The ranged overload is unchanged.
 
-### 1.2.1 tag checklist
+### 1.2.1 tag checklist (completed 5 December 2026)
 
 **Documentation prep:**
 
-- [ ] [VERSIONING.md](../VERSIONING.md) *Latest on NuGet* and upgrade pointer for **1.2.1**.
-- [ ] [README.md](../README.md), [docs/README.md](../docs/README.md), and [NuGet package README](../src/OctopusEnergy.Client/README.md) state **1.2.1** as latest.
+- [x] [VERSIONING.md](../VERSIONING.md) *Latest on NuGet* and upgrade pointer for **1.2.1**.
+- [x] [README.md](../README.md), [docs/README.md](../docs/README.md), and [NuGet package README](../src/OctopusEnergy.Client/README.md) state **1.2.1** as latest.
 
 **Release gate:**
 
-1. [ ] Release checks passed (`verify-no-em-dash.sh`, `dotnet format`, `build -c Release -warnaserror`, `test -c Release --no-build`).
-2. [ ] `<Version>` **1.2.1** in `OctopusEnergy.Client.csproj`.
-3. [ ] **1.2.1** section and checklist in this file.
-4. [ ] Tag `v1.2.1` and [Publish steps](#publish-steps).
+1. [x] Release checks passed (`verify-no-em-dash.sh`, `dotnet format`, `build -c Release -warnaserror`, `test -c Release --no-build`).
+2. [x] `<Version>` **1.2.1** in `OctopusEnergy.Client.csproj`.
+3. [x] **1.2.1** section and checklist in this file.
+4. [x] Tag `v1.2.1` and [Publish steps](#publish-steps).
 
 ## 1.2.0 - GraphQL customer extras (9 November 2026)
 
