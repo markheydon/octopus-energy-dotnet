@@ -2,7 +2,7 @@
 
 Unofficial .NET SDK for the Octopus Energy **customer** APIs. These pages help you install the package, authenticate with a dashboard API key, and call REST catalogue, account, and consumption endpoints, plus curated GraphQL-backed features in NuGet **1.2.0** and later (viewer, billing, devices, and so on).
 
-**Package version:** The latest package on [nuget.org](https://www.nuget.org/packages/OctopusEnergy.Client/) is **1.2.0** (REST through milestone **v1.1** plus GraphQL extras in **v1.2**). Pin `OctopusEnergy.Client@1.1.0` when you only need REST; see [API coverage](reference/api-coverage.md).
+**Package version:** The latest package on [nuget.org](https://www.nuget.org/packages/OctopusEnergy.Client/) is **1.2.1** (REST through milestone **v1.1** plus GraphQL extras in **v1.2**). Pin `OctopusEnergy.Client@1.1.0` when you only need REST; see [API coverage](reference/api-coverage.md).
 
 **New here?** Start with [Getting started](tutorial/getting-started.md).
 

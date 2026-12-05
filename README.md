@@ -5,7 +5,7 @@ Unofficial .NET client for the [Octopus Energy](https://octopus.energy/) **custo
 [![CI](https://github.com/markheydon/octopus-energy-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/markheydon/octopus-energy-dotnet/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/OctopusEnergy.Client.svg)](https://www.nuget.org/packages/OctopusEnergy.Client/)
 
-> **Stable `1.x`.** The REST customer core shipped in `1.0.0`; `1.1.0` adds developer-experience improvements; **`1.2.0`** adds curated GraphQL-backed customer APIs on the same client. Public API changes follow SemVer. See [VERSIONING.md](VERSIONING.md).
+> **Stable `1.x`.** The REST customer core shipped in `1.0.0`; `1.1.0` adds developer-experience improvements; **`1.2.x`** adds curated GraphQL-backed customer APIs on the same client (**`1.2.1`** latest). Public API changes follow SemVer. See [VERSIONING.md](VERSIONING.md).
 
 **Documentation:** [Consumer docs](https://markheydon.me.uk/octopus-energy-dotnet/) (GitHub Pages) - source in [`docs/`](docs/). Implementer notes: [coding notes](docs/planning/coding-notes.md).
 
@@ -15,7 +15,7 @@ Typed, discoverable SDK so callers do not reconstruct REST URLs or GraphQL docum
 
 ## Status
 
-Stable on NuGet **1.2.0** (REST customer core, developer experience, and curated GraphQL extras). `OctopusEnergyClient` provides REST HTTP transport, pagination, typed errors, dashboard API-key authentication, the products catalogue, tariff rates, grid supply points, account detail, electricity/gas consumption, tariff/GSP helpers (`TariffCode`, `GridSupplyPoint`), and GraphQL-backed resources (viewer, rate limits, meter readings, billing, devices, telemetry, Octoplus, product switch) without caller-supplied JWTs. See [API coverage](docs/reference/api-coverage.md).
+Stable on NuGet **1.2.1** (REST customer core, developer experience, and curated GraphQL extras). `OctopusEnergyClient` provides REST HTTP transport, pagination, typed errors, dashboard API-key authentication, the products catalogue, tariff rates, grid supply points, account detail, electricity/gas consumption, tariff/GSP helpers (`TariffCode`, `GridSupplyPoint`), and GraphQL-backed resources (viewer, rate limits, meter readings, billing, devices, telemetry, Octoplus, product switch) without caller-supplied JWTs. See [API coverage](docs/reference/api-coverage.md).
 
 Pin **1.1.0** when you need REST only (no GraphQL accessors).
 
@@ -31,7 +31,7 @@ Roadmap (GitHub milestone → NuGet version; all stay on package **1.x** - see [
 dotnet add package OctopusEnergy.Client
 ```
 
-Latest on [nuget.org](https://www.nuget.org/packages/OctopusEnergy.Client/) is **1.2.0**. Pin **1.1.0** when you do not need GraphQL accessors (`dotnet add package OctopusEnergy.Client --version 1.1.0`). Upgrading from **1.1.0**? See [VERSIONING.md](VERSIONING.md) and [plan/RELEASE.md](plan/RELEASE.md#120--graphql-customer-extras-9-november-2026).
+Latest on [nuget.org](https://www.nuget.org/packages/OctopusEnergy.Client/) is **1.2.1**. Pin **1.1.0** when you do not need GraphQL accessors (`dotnet add package OctopusEnergy.Client --version 1.1.0`). Upgrading from **1.1.0**? See [VERSIONING.md](VERSIONING.md) and [plan/RELEASE.md](plan/RELEASE.md#120--graphql-customer-extras-9-november-2026).
 
 ## Quick start
 

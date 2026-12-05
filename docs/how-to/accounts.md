@@ -45,7 +45,7 @@ else
 
 `GetViewerAsync` merges numbers from direct `viewer.accounts` and from each portfolio's `accounts` connection: direct accounts first, then portfolio-only numbers, distinct in that order. The SDK does not choose a default account when the list has more than one entry.
 
-Relay pagination on `viewer.portfolios` and nested portfolio `accounts` runs inside `GetViewerAsync` until both connections are exhausted. You receive the full list in one call; you do not pass cursors. See [plan/RELEASE.md](../../plan/RELEASE.md#121---viewer-portfolio-relay-fix) for the **1.2.0** portfolio selection defect fixed in **1.2.1**.
+Relay pagination on `viewer.portfolios` and nested portfolio `accounts` runs inside `GetViewerAsync` until both connections are exhausted. You receive the full list in one call; you do not pass cursors. See [plan/RELEASE.md](../../plan/RELEASE.md#121---viewer-portfolio-relay-fix-5-december-2026) for the **1.2.0** portfolio selection defect fixed in **1.2.1**.
 
 ## Fetch account detail
 
