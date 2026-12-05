@@ -44,4 +44,4 @@ Live API smoke tests live under `tests/OctopusEnergy.Client.Tests/Live/` and are
 skipped unless `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` is set. The default **CI**
 job does not enable them. The separate **Live API contract** workflow runs a
 narrow live filter when repository secrets are configured (see
-[contributing-setup.md](../../../../docs/contributing-setup.md)).
+[contributing-setup.md](../../../../docs/contributing-setup.md#live-api-keys)).

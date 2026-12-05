@@ -67,10 +67,11 @@ src/
 
 tests/
 └── OctopusEnergy.Client.Tests/
+    ├── Live/                            # Opt-in live API smoke and contract tests
     ├── OctopusEnergyClientTests.cs
     ├── Infrastructure/
     ├── Services/
-    └── TestSupport/                     # Recorded fixtures (no live keys in CI)
+    └── TestSupport/                     # Recorded fixtures; live keys only when opted in
 
 samples/
 ├── FileBasedProducts/                   # File-based quick-start smoke (CI)
@@ -118,6 +119,16 @@ Place every **public** type in the `OctopusEnergy.Client` namespace at the proje
 
 ---
 
+## Testing
+
+- **Default CI and local runs** - `QueuedHttpMessageHandler` and JSON under `TestSupport/Fixtures/`; no network and no API keys.
+- **Opt-in live tests** - classes under `tests/OctopusEnergy.Client.Tests/Live/` run only when `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` (see [contributing setup](docs/contributing-setup.md#live-api-keys)).
+- **Live API contract workflow** - separate from default CI; narrow filter against the live UK API when repository secrets are set ([`live-api.yml`](.github/workflows/live-api.yml)).
+- **xUnit v3** with built-in `Assert` only; NSubstitute when mocking is required.
+- See [coding notes §11](docs/planning/coding-notes.md) for allow-list probes versus shipped read contract checks.
+
+---
+
 ## Naming Quick Reference
 
 | Thing | Convention | Example |
@@ -146,6 +157,7 @@ Place every **public** type in the `OctopusEnergy.Client` namespace at the proje
 
 | Date | Change | Reason |
 |---|---|---|
+| 5 December 2026 | Add Testing section; Live/ in project tree | Live API contract workflow documentation |
 | 30 November 2026 | Target framework, Documentation (em dash), template sync | dotnet-api-client-template alignment |
 | 8 November 2026 | GraphQL list patterns bullet; link ADR-0002 | Goals review follow-up |
 | 8 November 2026 | Add RateLimits to project tree | Goals review follow-up |

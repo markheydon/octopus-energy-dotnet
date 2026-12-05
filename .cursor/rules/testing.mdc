@@ -6,10 +6,11 @@ alwaysApply: false
 
 # Testing Conventions
 
-Follow the **Testing** section in `CONVENTIONS.md`. Repository assert, mock, and naming rules override portable **dotnet-test** skill defaults.
+Follow the **Testing** section in `CONVENTIONS.md` and [coding notes §11](docs/planning/coding-notes.md). Repository assert, mock, and naming rules override portable **dotnet-test** skill defaults.
 
 - xUnit v3 only; built-in `Assert` methods only.
 - NSubstitute for mocks when needed; prefer `QueuedHttpMessageHandler` and JSON fixtures for HTTP/SDK tests.
+- Live tests under `Live/` require `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1`; use `LiveApiContractTestSupport` / `LiveApiContractExceptionGate` for shipped read contract checks (see [contributing setup](docs/contributing-setup.md#live-api-keys)).
 - Do not add FluentAssertions, AwesomeAssertions, Shouldly, Moq, NUnit, or MSTest.
 - Do not use the `writing-mstest-tests` plugin skill (MSTest is not used here).
 

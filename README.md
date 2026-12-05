@@ -71,7 +71,7 @@ dotnet build OctopusEnergy.slnx --no-restore --configuration Release -warnaserro
 dotnet test --solution OctopusEnergy.slnx --no-build --configuration Release
 ```
 
-Contributor setup: [docs/contributing-setup.md](docs/contributing-setup.md) (optional [Dev Container](.devcontainer/README.md) and [Solo Vault](docs/contributing-setup.md#solo-vault-optional) for live smoke). See [samples/](samples/) for the Products console checklist.
+Contributor setup: [docs/contributing-setup.md](docs/contributing-setup.md) (optional [Dev Container](.devcontainer/README.md) and [Solo Vault](docs/contributing-setup.md#solo-vault-optional) for live smoke). Default CI uses recorded HTTP fixtures; the upstream repo also runs optional [Live API contract](.github/workflows/live-api.yml) checks when secrets are configured. See [samples/](samples/) for the Products console checklist.
 
 ## Contributing
 
