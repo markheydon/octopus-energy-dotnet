@@ -85,6 +85,24 @@ public sealed class ViewerServiceTests
     }
 
     [Fact]
+    public async Task GetViewerAsync_WhenConnectionsHaveNextPage_FollowsUntilExhausted()
+    {
+        QueuedHttpMessageHandler handler = new();
+        handler.Enqueue(HttpStatusCode.OK, FixtureFile.Read("graphql-obtain-token.json"));
+        handler.Enqueue(HttpStatusCode.OK, FixtureFile.Read("graphql-viewer-portfolios-page-1.json"));
+        handler.Enqueue(HttpStatusCode.OK, FixtureFile.Read("graphql-viewer-accounts-page-2.json"));
+        handler.Enqueue(HttpStatusCode.OK, FixtureFile.Read("graphql-viewer-portfolios-page-2.json"));
+
+        using HttpClient httpClient = new(handler) { BaseAddress = new Uri("https://api.example.test/v1/") };
+        using OctopusEnergyClient client = new("test-api-key", httpClient);
+
+        ViewerDetail viewer = await client.Viewer.GetViewerAsync(CancellationToken.None);
+
+        Assert.Equal(["A-TEST0001", "A-TEST0003", "A-TEST0002", "A-TEST0004"], viewer.AccountNumbers);
+        Assert.Equal(4, handler.SentRequests.Count);
+    }
+
+    [Fact]
     public async Task GetViewerAsync_WhenNoApiKey_ThrowsBeforeHttpCall()
     {
         using OctopusEnergyClient client = new();

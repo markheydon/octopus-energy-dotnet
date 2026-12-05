@@ -1,0 +1,33 @@
+{
+  "data": {
+    "viewer": {
+      "id": "viewer-id-redacted",
+      "accounts": [
+        { "number": "A-TEST0001" }
+      ],
+      "portfolios": {
+        "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "portfolio-page-1-end"
+        },
+        "edges": [
+          {
+            "cursor": "portfolio-edge-1",
+            "node": {
+              "accounts": {
+                "pageInfo": {
+                  "hasNextPage": true,
+                  "endCursor": "accounts-page-1-end"
+                },
+                "edges": [
+                  { "node": { "number": "A-TEST0003" } }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "errors": null
+}

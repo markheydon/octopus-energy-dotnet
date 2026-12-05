@@ -16,6 +16,6 @@ public sealed class PointsAllowanceRateLimit
     /// <summary>
     /// Gets the remaining points in the current hour.
     /// </summary>
-    [JsonPropertyName("remaining")]
+    [JsonPropertyName("remainingPoints")]
     public int? Remaining { get; init; }
 }

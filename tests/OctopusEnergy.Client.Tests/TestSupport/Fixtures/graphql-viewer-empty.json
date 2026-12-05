@@ -3,7 +3,13 @@
     "viewer": {
       "id": "viewer-id-redacted",
       "accounts": [],
-      "portfolios": []
+      "portfolios": {
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        },
+        "edges": []
+      }
     }
   },
   "errors": null

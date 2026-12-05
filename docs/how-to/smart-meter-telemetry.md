@@ -38,9 +38,9 @@ foreach (SmartMeterDevice device in devices)
 
 An empty list means no smart devices were returned for the account - not an error.
 
-## Latest telemetry
+## Recent telemetry (default window)
 
-Pass the EUI64 from discovery (for example `12-34-5A-FF-FF-6B-C7-89`):
+Pass the EUI64 from discovery (for example `12-34-5A-FF-FF-6B-C7-89`). The single-argument overload uses the last hour (UTC) at five-minute grouping because the API requires `start`, `end`, and `grouping` together:
 
 ```csharp
 IReadOnlyList<SmartMeterTelemetryReading> latest = await client.SmartMeterTelemetry.GetTelemetryAsync(

@@ -8,6 +8,18 @@ internal sealed class ViewerQueryData
     public ViewerWire? Viewer { get; init; }
 }
 
+internal sealed class ViewerPortfolioAccountsQueryData
+{
+    [JsonPropertyName("viewer")]
+    public ViewerPortfolioAccountsViewerWire? Viewer { get; init; }
+}
+
+internal sealed class ViewerPortfolioAccountsViewerWire
+{
+    [JsonPropertyName("portfolios")]
+    public RelayConnectionWire<ViewerPortfolioNodeWire>? Portfolios { get; init; }
+}
+
 internal sealed class ViewerWire
 {
     [JsonPropertyName("id")]
@@ -17,7 +29,13 @@ internal sealed class ViewerWire
     public IReadOnlyList<ViewerAccountWire>? Accounts { get; init; }
 
     [JsonPropertyName("portfolios")]
-    public IReadOnlyList<ViewerPortfolioWire>? Portfolios { get; init; }
+    public RelayConnectionWire<ViewerPortfolioNodeWire>? Portfolios { get; init; }
+}
+
+internal sealed class ViewerPortfolioNodeWire
+{
+    [JsonPropertyName("accounts")]
+    public RelayConnectionWire<ViewerAccountWire>? Accounts { get; init; }
 }
 
 internal sealed class ViewerAccountWire
@@ -26,8 +44,23 @@ internal sealed class ViewerAccountWire
     public string? Number { get; init; }
 }
 
-internal sealed class ViewerPortfolioWire
+internal sealed class ViewerQueryVariables
 {
-    [JsonPropertyName("accounts")]
-    public IReadOnlyList<ViewerAccountWire>? Accounts { get; init; }
+    [JsonPropertyName("first")]
+    public required int First { get; init; }
+
+    [JsonPropertyName("portfoliosAfter")]
+    public string? PortfoliosAfter { get; init; }
+}
+
+internal sealed class ViewerPortfolioAccountsQueryVariables
+{
+    [JsonPropertyName("first")]
+    public required int First { get; init; }
+
+    [JsonPropertyName("portfoliosAfter")]
+    public string? PortfoliosAfter { get; init; }
+
+    [JsonPropertyName("accountsAfter")]
+    public string? AccountsAfter { get; init; }
 }

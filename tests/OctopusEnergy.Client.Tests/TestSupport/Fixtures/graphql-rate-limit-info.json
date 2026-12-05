@@ -3,7 +3,7 @@
     "rateLimitInfo": {
       "pointsAllowanceRateLimit": {
         "limit": 50000,
-        "remaining": 49872
+        "remainingPoints": 49872
       }
     }
   }

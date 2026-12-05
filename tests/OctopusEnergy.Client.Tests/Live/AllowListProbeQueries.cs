@@ -1,22 +1,10 @@
+using OctopusEnergy.Client.Infrastructure.GraphQL;
+
 namespace OctopusEnergy.Client.Tests.Live;
 
 internal static class AllowListProbeQueries
 {
-    internal const string Viewer = """
-        query ViewerAllowListProbe {
-          viewer {
-            id
-            accounts {
-              number
-            }
-            portfolios {
-              accounts {
-                number
-              }
-            }
-          }
-        }
-        """;
+    internal const string Viewer = ViewerQueries.GetViewer;
 
     internal const string Account = """
         query AccountAllowListProbe($accountNumber: String!) {

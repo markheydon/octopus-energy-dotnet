@@ -108,8 +108,9 @@ public sealed class SmartMeterTelemetryServiceTests
         Assert.Equal(2, readings.Count);
         Assert.Equal(123.456m, readings[0].Consumption);
         Assert.Equal(0.012m, readings[0].ConsumptionDelta);
-        Assert.DoesNotContain("FIVE_MINUTES", handler.SentRequestBodies[1], StringComparison.Ordinal);
-        Assert.Contains("\"grouping\":null", handler.SentRequestBodies[1], StringComparison.Ordinal);
+        Assert.Contains("\"FIVE_MINUTES\"", handler.SentRequestBodies[1], StringComparison.Ordinal);
+        Assert.Contains("\"start\"", handler.SentRequestBodies[1], StringComparison.Ordinal);
+        Assert.Contains("\"end\"", handler.SentRequestBodies[1], StringComparison.Ordinal);
     }
 
     [Fact]
