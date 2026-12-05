@@ -86,49 +86,64 @@ public sealed class LiveShippedApiContractTests
                 new AccountPaymentListRequest { First = RelayFirst },
                 CancellationToken.None));
 
+        IReadOnlyList<SmartFlexDevice> devices = Array.Empty<SmartFlexDevice>();
+
         await LiveApiContractTestSupport.RunShippedReadAsync(
             nameof(OctopusEnergyClient.Devices) + ".ListDevicesAsync",
-            () => client.Devices.ListDevicesAsync(accountNumber, CancellationToken.None));
+            async () =>
+            {
+                devices = await client.Devices.ListDevicesAsync(accountNumber, CancellationToken.None);
+            });
+
+        IReadOnlyList<SmartMeterDevice> smartDevices = Array.Empty<SmartMeterDevice>();
 
         await LiveApiContractTestSupport.RunShippedReadAsync(
             nameof(OctopusEnergyClient.SmartMeterTelemetry) + ".ListSmartDevicesAsync",
-            () => client.SmartMeterTelemetry.ListSmartDevicesAsync(accountNumber, CancellationToken.None));
+            async () =>
+            {
+                smartDevices = await client.SmartMeterTelemetry.ListSmartDevicesAsync(
+                    accountNumber,
+                    CancellationToken.None);
+            });
 
-        if (LiveContractAccountMeters.TryResolveImportElectricity(
+        if (!LiveContractAccountMeters.TryResolveImportElectricity(
                 account,
                 out string? mpan,
                 out string? electricitySerial))
         {
-            await LiveApiContractTestSupport.RunShippedReadAsync(
-                nameof(OctopusEnergyClient.MeterReadings) + ".GetReadingConsentGranularityAsync",
-                () => client.MeterReadings.GetReadingConsentGranularityAsync(mpan!, CancellationToken.None));
-
-            await LiveApiContractTestSupport.RunShippedReadAsync(
-                nameof(OctopusEnergyClient.Industry) + ".GetElectricityMeterPointAsync",
-                () => client.Industry.GetElectricityMeterPointAsync(mpan!, CancellationToken.None));
-
-            await LiveApiContractTestSupport.RunShippedReadAsync(
-                nameof(OctopusEnergyClient.Consumption) + ".ListElectricityAsync",
-                async () =>
-                {
-                    ConsumptionListRequest request = new()
-                    {
-                        PeriodFrom = DateTimeOffset.UtcNow.AddDays(-7),
-                        PeriodTo = DateTimeOffset.UtcNow,
-                        PageSize = ConsumptionPageSize,
-                        OrderBy = ConsumptionOrderBy.PeriodDescending,
-                    };
-
-                    await foreach (ConsumptionInterval _ in client.Consumption.ListElectricityAsync(
-                                       mpan!,
-                                       electricitySerial!,
-                                       request,
-                                       CancellationToken.None))
-                    {
-                        break;
-                    }
-                });
+            Assert.Fail(
+                "Live contract probe account has no import electricity meter for meter-reading, industry, and consumption checks.");
         }
+
+        await LiveApiContractTestSupport.RunShippedReadAsync(
+            nameof(OctopusEnergyClient.MeterReadings) + ".GetReadingConsentGranularityAsync",
+            () => client.MeterReadings.GetReadingConsentGranularityAsync(mpan!, CancellationToken.None));
+
+        await LiveApiContractTestSupport.RunShippedReadAsync(
+            nameof(OctopusEnergyClient.Industry) + ".GetElectricityMeterPointAsync",
+            () => client.Industry.GetElectricityMeterPointAsync(mpan!, CancellationToken.None));
+
+        await LiveApiContractTestSupport.RunShippedReadAsync(
+            nameof(OctopusEnergyClient.Consumption) + ".ListElectricityAsync",
+            async () =>
+            {
+                ConsumptionListRequest request = new()
+                {
+                    PeriodFrom = DateTimeOffset.UtcNow.AddDays(-7),
+                    PeriodTo = DateTimeOffset.UtcNow,
+                    PageSize = ConsumptionPageSize,
+                    OrderBy = ConsumptionOrderBy.PeriodDescending,
+                };
+
+                await foreach (ConsumptionInterval _ in client.Consumption.ListElectricityAsync(
+                                   mpan!,
+                                   electricitySerial!,
+                                   request,
+                                   CancellationToken.None))
+                {
+                    break;
+                }
+            });
 
         if (LiveContractAccountMeters.TryResolveGas(account, out string? mprn, out string? gasSerial))
         {
@@ -155,10 +170,6 @@ public sealed class LiveShippedApiContractTests
                 });
         }
 
-        IReadOnlyList<SmartFlexDevice> devices = await client.Devices.ListDevicesAsync(
-            accountNumber,
-            CancellationToken.None);
-
         if (devices.Count > 0 && !string.IsNullOrWhiteSpace(devices[0].Id))
         {
             await LiveApiContractTestSupport.RunShippedReadAsync(
@@ -166,10 +177,6 @@ public sealed class LiveShippedApiContractTests
                 () => client.Devices.ListFlexPlannedDispatchesAsync(devices[0].Id!, CancellationToken.None),
                 allowUnentitledKraken1111: true);
         }
-
-        IReadOnlyList<SmartMeterDevice> smartDevices = await client.SmartMeterTelemetry.ListSmartDevicesAsync(
-            accountNumber,
-            CancellationToken.None);
 
         if (smartDevices.Count > 0 && !string.IsNullOrWhiteSpace(smartDevices[0].DeviceId))
         {

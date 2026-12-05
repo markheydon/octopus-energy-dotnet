@@ -41,27 +41,35 @@ public sealed class LiveProductsApiTests
         TariffCode? tariffCode = null;
         int scanned = 0;
 
-        await foreach (Product product in client.Products.ListAsync(cancellationToken: CancellationToken.None))
-        {
-            if (scanned >= MaxProductsToScanForTariff)
+        await LiveApiContractTestSupport.RunShippedReadAsync(
+            nameof(OctopusEnergyClient.Products) + ".ListAsync (catalogue scan)",
+            async () =>
             {
-                break;
-            }
+                await foreach (Product product in client.Products.ListAsync(cancellationToken: CancellationToken.None))
+                {
+                    if (scanned >= MaxProductsToScanForTariff)
+                    {
+                        break;
+                    }
 
-            scanned++;
+                    scanned++;
 
-            if (string.IsNullOrWhiteSpace(product.Code))
-            {
-                continue;
-            }
+                    if (string.IsNullOrWhiteSpace(product.Code))
+                    {
+                        continue;
+                    }
 
-            ProductDetail detail = await client.Products.GetAsync(product.Code, cancellationToken: CancellationToken.None);
-            if (TryFindParseableTariffCode(detail, out TariffCode parsed))
-            {
-                tariffCode = parsed;
-                break;
-            }
-        }
+                    ProductDetail detail = await client.Products.GetAsync(
+                        product.Code,
+                        cancellationToken: CancellationToken.None);
+
+                    if (TryFindParseableTariffCode(detail, out TariffCode parsed))
+                    {
+                        tariffCode = parsed;
+                        break;
+                    }
+                }
+            });
 
         if (tariffCode is null)
         {
@@ -71,14 +79,19 @@ public sealed class LiveProductsApiTests
 
         bool readOneCharge = false;
 
-        await foreach (TariffCharge _ in client.TariffRates.ListStandingChargesAsync(
-                             tariffCode.Value,
-                             new TariffChargeListRequest { PageSize = TariffRatesPageSize },
-                             CancellationToken.None))
-        {
-            readOneCharge = true;
-            break;
-        }
+        await LiveApiContractTestSupport.RunShippedReadAsync(
+            nameof(OctopusEnergyClient.TariffRates) + ".ListStandingChargesAsync",
+            async () =>
+            {
+                await foreach (TariffCharge _ in client.TariffRates.ListStandingChargesAsync(
+                                     tariffCode.Value,
+                                     new TariffChargeListRequest { PageSize = TariffRatesPageSize },
+                                     CancellationToken.None))
+                {
+                    readOneCharge = true;
+                    break;
+                }
+            });
 
         Assert.True(readOneCharge, "Expected at least one standing charge for the resolved live tariff.");
     }
