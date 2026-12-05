@@ -1,0 +1,24 @@
+{
+  "data": {
+    "viewer": {
+      "portfolios": {
+        "edges": [
+          {
+            "node": {
+              "accounts": {
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "accounts-page-2-end"
+                },
+                "edges": [
+                  { "node": { "number": "A-TEST0002" } }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "errors": null
+}

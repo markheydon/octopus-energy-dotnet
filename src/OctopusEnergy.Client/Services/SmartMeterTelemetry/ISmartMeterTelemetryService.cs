@@ -34,7 +34,7 @@ public interface ISmartMeterTelemetryService
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Fetches the latest telemetry snapshot for a device.
+    /// Fetches recent telemetry for a device using a default one-hour window at five-minute grouping.
     /// </summary>
     /// <param name="deviceId">EUI64 from <see cref="ListSmartDevicesAsync"/>.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
@@ -49,6 +49,10 @@ public interface ISmartMeterTelemetryService
     /// <exception cref="OctopusEnergyParseException">
     /// Thrown when the response cannot be deserialised.
     /// </exception>
+    /// <remarks>
+    /// The API requires <c>start</c>, <c>end</c>, and <c>grouping</c> together (<c>KT-GB-4040</c> when omitted).
+    /// This overload supplies the last hour ending at UTC now with <see cref="SmartMeterTelemetryGrouping.FiveMinutes"/>.
+    /// </remarks>
     Task<IReadOnlyList<SmartMeterTelemetryReading>> GetTelemetryAsync(
         string deviceId,
         CancellationToken cancellationToken = default);

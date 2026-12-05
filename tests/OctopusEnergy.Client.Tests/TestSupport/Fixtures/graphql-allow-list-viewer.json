@@ -6,14 +6,29 @@
         { "number": "A-TEST0001" },
         { "number": "A-TEST0002" }
       ],
-      "portfolios": [
-        {
-          "accounts": [
-            { "number": "A-TEST0002" },
-            { "number": "A-TEST0003" }
-          ]
-        }
-      ]
+      "portfolios": {
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": "portfolio-page-end"
+        },
+        "edges": [
+          {
+            "cursor": "portfolio-edge-1",
+            "node": {
+              "accounts": {
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "accounts-page-end"
+                },
+                "edges": [
+                  { "node": { "number": "A-TEST0002" } },
+                  { "node": { "number": "A-TEST0003" } }
+                ]
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "errors": null

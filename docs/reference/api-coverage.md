@@ -60,7 +60,7 @@ Runtime allow-list (8 November 2026): [graphql-customer-allow-list.md](../planni
 
 | Area | Allow-list status | Public SDK |
 |---|---|---|
-| `viewer` / multi-account | Allowed | Implemented (`ViewerService`) |
+| `viewer` / multi-account | Allowed | Implemented (`ViewerService`; Relay pagination internal to `GetViewerAsync`). Use NuGet **1.2.1+** for valid portfolio selection ([1.2.1 fix](../../plan/RELEASE.md#121---viewer-portfolio-relay-fix)). |
 | `account` (minimal GraphQL projection) | Allowed | **Not a separate public service** - use REST `Accounts.GetAsync`. A dedicated GraphQL account projection remains optional future work (#23). |
 | Account meter discovery (GraphQL fields) | Allowed | **Not a separate public service** - MPAN, MPRN, and serials from REST `Accounts.GetAsync` today. GraphQL-only discovery fields are optional future work (#23). |
 | `account` → `bills` | Allowed | Implemented (#23, billing - `AccountBilling.ListBillsPageAsync`) |

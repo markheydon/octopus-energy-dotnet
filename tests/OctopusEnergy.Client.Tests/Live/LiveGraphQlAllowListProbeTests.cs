@@ -1,3 +1,4 @@
+using OctopusEnergy.Client.Infrastructure.GraphQL;
 using OctopusEnergy.Client.Tests.TestSupport;
 
 namespace OctopusEnergy.Client.Tests.Live;
@@ -41,7 +42,7 @@ public sealed class LiveGraphQlAllowListProbeTests(ITestOutputHelper output)
         GraphQlAllowListProbeResult viewerResult = await probe.ProbeAsync(
             "viewer",
             AllowListProbeQueries.Viewer,
-            variables: null,
+            new { first = ViewerQueries.PageSize },
             CancellationToken.None);
         results.Add(viewerResult);
 

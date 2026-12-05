@@ -51,7 +51,7 @@ public sealed class SmartMeterTelemetryService : ISmartMeterTelemetryService
         string deviceId,
         CancellationToken cancellationToken = default)
     {
-        return GetTelemetryCoreAsync(deviceId, range: null, cancellationToken);
+        return GetTelemetryCoreAsync(deviceId, CreateDefaultLatestRange(), cancellationToken);
     }
 
     /// <inheritdoc />
@@ -66,18 +66,19 @@ public sealed class SmartMeterTelemetryService : ISmartMeterTelemetryService
 
     private async Task<IReadOnlyList<SmartMeterTelemetryReading>> GetTelemetryCoreAsync(
         string deviceId,
-        SmartMeterTelemetryRange? range,
+        SmartMeterTelemetryRange range,
         CancellationToken cancellationToken)
     {
         EnsureGraphQl();
         ValidateDeviceId(deviceId);
+        ArgumentNullException.ThrowIfNull(range);
 
         SmartMeterTelemetryQueryVariables variables = new()
         {
             DeviceId = deviceId.Trim(),
-            Start = range?.Start,
-            End = range?.End,
-            Grouping = range is null ? null : ToGraphQlGrouping(range.Grouping),
+            Start = range.Start,
+            End = range.End,
+            Grouping = ToGraphQlGrouping(range.Grouping),
         };
 
         SmartMeterTelemetryQueryData data = await _graphQl!.ExecuteAsync<SmartMeterTelemetryQueryData, SmartMeterTelemetryQueryVariables>(
@@ -189,6 +190,17 @@ public sealed class SmartMeterTelemetryService : ISmartMeterTelemetryService
             CostDeltaWithTax = wire.CostDeltaWithTax,
             Demand = wire.Demand,
             Export = wire.Export,
+        };
+    }
+
+    private static SmartMeterTelemetryRange CreateDefaultLatestRange()
+    {
+        DateTimeOffset end = DateTimeOffset.UtcNow;
+        return new SmartMeterTelemetryRange
+        {
+            Start = end.AddHours(-1),
+            End = end,
+            Grouping = SmartMeterTelemetryGrouping.FiveMinutes,
         };
     }
 

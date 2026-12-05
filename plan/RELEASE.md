@@ -37,6 +37,14 @@ Milestone v1.1. Hosting, testability, workflow helpers, consumption safety, API 
 - `OctopusEnergyTime.AssumeEuropeLondon` now throws for spring-forward gap times and resolves ambiguous autumn-back hours to standard time (GMT). Previously, gap times were accepted with an incorrect offset.
 - `ConsumptionPricePeriodMatching` now matches by rate period containing the interval start (`[ValidFrom, ValidTo)`), not exact `ValidFrom == IntervalStart`. This avoids silently dropping overlapping consumption intervals; the matched rate may use a different offset representation from `IntervalStart`. Matching uses interval start only (not full interval overlap). When multiple rates contain the start, the latest `ValidFrom` wins; equal `ValidFrom` ties prefer the first rate in the supplied list (previously duplicate keys in the internal dictionary kept the last rate).
 
+## 1.2.1 - Viewer portfolio Relay fix
+
+### Bug fixes
+
+- **Viewer discovery (issue #119).** `Viewer.GetViewerAsync` queries `viewer.portfolios` and nested portfolio `accounts` through Relay `edges`, `node`, and `pageInfo`. The previous selection (`portfolios { accounts { number } }`) failed UK GraphQL document validation (HTTP 400). Public `IViewerService` and `ViewerDetail` are unchanged; account merge order (direct accounts first, then portfolio-only, deduplicated) is preserved. Cursor follow-up stays internal to `GetViewerAsync`.
+- **Rate limits.** `RateLimits.GetRateLimitInfoAsync` now selects `remainingPoints` on `pointsAllowanceRateLimit` (the published schema field). Public `PointsAllowanceRateLimit.Remaining` is unchanged; only the wire field name was corrected.
+- **Home Mini telemetry.** The parameterless `SmartMeterTelemetry.GetTelemetryAsync` overload now sends a default one-hour UTC window at five-minute grouping so Kraken receives `start`, `end`, and `grouping` together (`KT-GB-4040` when they are omitted). The ranged overload is unchanged.
+
 ## 1.2.0 - GraphQL customer extras (9 November 2026)
 
 Milestone **v1.2**: curated GraphQL-backed customer APIs on the same `OctopusEnergyClient`, typed REST wire fields, dependency injection registration, and trim-safe GraphQL JSON.

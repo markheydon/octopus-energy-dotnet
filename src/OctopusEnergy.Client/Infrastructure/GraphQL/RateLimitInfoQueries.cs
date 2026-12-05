@@ -7,7 +7,7 @@ internal static class RateLimitInfoQueries
           rateLimitInfo {
             pointsAllowanceRateLimit {
               limit
-              remaining
+              remainingPoints
             }
           }
         }

@@ -236,17 +236,74 @@ internal sealed partial class GraphQlAllowListProbe : IAsyncDisposable
             return null;
         }
 
-        foreach (JsonElement portfolio in portfolios.EnumerateArray())
+        if (portfolios.ValueKind == JsonValueKind.Array)
         {
-            if (!portfolio.TryGetProperty("accounts", out JsonElement nestedAccounts))
+            foreach (JsonElement portfolio in portfolios.EnumerateArray())
             {
-                continue;
+                string? legacy = TryReadAccountNumberFromPortfolioObject(portfolio);
+                if (legacy is not null)
+                {
+                    return legacy;
+                }
             }
 
+            return null;
+        }
+
+        if (portfolios.ValueKind == JsonValueKind.Object
+            && portfolios.TryGetProperty("edges", out JsonElement edges)
+            && edges.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement edge in edges.EnumerateArray())
+            {
+                if (!edge.TryGetProperty("node", out JsonElement node))
+                {
+                    continue;
+                }
+
+                string? fromConnection = TryReadAccountNumberFromPortfolioObject(node);
+                if (fromConnection is not null)
+                {
+                    return fromConnection;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static string? TryReadAccountNumberFromPortfolioObject(JsonElement portfolio)
+    {
+        if (!portfolio.TryGetProperty("accounts", out JsonElement nestedAccounts))
+        {
+            return null;
+        }
+
+        if (nestedAccounts.ValueKind == JsonValueKind.Array)
+        {
             foreach (JsonElement account in nestedAccounts.EnumerateArray())
             {
                 if (account.TryGetProperty("number", out JsonElement number)
-                    && number.ValueKind == JsonValueKind.String)
+                    && number.ValueKind == JsonValueKind.String
+                    && !string.IsNullOrWhiteSpace(number.GetString()))
+                {
+                    return number.GetString();
+                }
+            }
+
+            return null;
+        }
+
+        if (nestedAccounts.ValueKind == JsonValueKind.Object
+            && nestedAccounts.TryGetProperty("edges", out JsonElement accountEdges)
+            && accountEdges.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement accountEdge in accountEdges.EnumerateArray())
+            {
+                if (accountEdge.TryGetProperty("node", out JsonElement accountNode)
+                    && accountNode.TryGetProperty("number", out JsonElement number)
+                    && number.ValueKind == JsonValueKind.String
+                    && !string.IsNullOrWhiteSpace(number.GetString()))
                 {
                     return number.GetString();
                 }
