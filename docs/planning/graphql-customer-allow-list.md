@@ -4,7 +4,7 @@
 **Host:** `https://api.octopus.energy/v1/` (UK Kraken)  
 **Credential:** dashboard **API key only** (`obtainKrakenToken` with `APIKey`)  
 **Header scheme:** raw JWT in `Authorization` (no `Bearer` prefix) - see [coding notes §3](coding-notes.md) and issue #20  
-**Probe harness:** `LiveGraphQlAllowListProbeTests` with `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` and `OCTOPUS_ENERGY_API_KEY`
+**Probe harness:** `LiveGraphQlAllowListProbeTests` with `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` and `OCTOPUS_ENERGY_API_KEY`. The test fails when shipped customer probes (including `viewer`) are rejected by document validation. CI uses `LiveShippedApiContractTests` instead of this matrix probe (see [coding notes §11](coding-notes.md)); that contract test also calls `Octoplus.ListLoyaltyPointLedgersAsync`, `GetLoyaltyPointsBalanceAsync`, and `GetWheelOfFortuneSpinsAsync` on the public client.
 
 This artefact is the gate for milestone **v1.2** GraphQL stories ([#22](https://github.com/markheydon/octopus-energy-dotnet/issues/22)–[#28](https://github.com/markheydon/octopus-energy-dotnet/issues/28)). Do not add a public SDK method unless the operation is **allowed** here (or re-verified and this document updated).
 

@@ -34,6 +34,7 @@ public sealed class LiveGraphQlAllowListProbeTests(ITestOutputHelper output)
             });
 
             WriteSummary(results);
+            LiveApiAllowListProbeContract.AssertResults(results);
             return;
         }
 
@@ -327,6 +328,7 @@ public sealed class LiveGraphQlAllowListProbeTests(ITestOutputHelper output)
             CancellationToken.None));
 
         WriteSummary(results);
+        LiveApiAllowListProbeContract.AssertResults(results);
     }
 
     private static string? ResolveAccountNumber(GraphQlAllowListProbeResult viewerResult)
