@@ -79,7 +79,7 @@ Without Solo Vault, export `OCTOPUS_ENERGY_API_KEY` (and optional account number
 Set `OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` to run live xUnit smoke tests under
 `tests/OctopusEnergy.Client.Tests/Live/`. The default **CI** job still uses recorded fixtures only.
 
-**Live API contract CI** ([`live-api.yml`](../.github/workflows/live-api.yml)) runs on same-repo pull requests, `main`, a weekly schedule (Mondays 06:00 UTC), and manual dispatch. It needs repository secrets `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` (not committed). Fork pull requests skip that job because secrets are unavailable. Locally, run the same filter as CI:
+**Live API contract CI** ([`live-api.yml`](../.github/workflows/live-api.yml)) runs on pushes to `main`, same-repo pull requests (except Dependabot), a weekly schedule (Mondays 06:00 UTC), and manual dispatch. It needs repository secrets `OCTOPUS_ENERGY_API_KEY` and `OCTOPUS_ENERGY_ACCOUNT_NUMBER` (not committed). Fork and Dependabot pull requests skip that job (forks cannot use repository secrets; Dependabot-triggered runs cannot read Actions secrets). Merges to `main` still run live contract checks. Locally, run the same filter as CI:
 
 ```bash
 OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1 sv run dotnet test tests/OctopusEnergy.Client.Tests/OctopusEnergy.Client.Tests.csproj \
