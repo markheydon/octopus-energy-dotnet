@@ -23,6 +23,12 @@ Maintainer guide for publishing `OctopusEnergy.Client` to NuGet.org. Policy: [VE
 
 For subsequent releases, bump `<Version>` in the csproj, merge to `main`, then tag and push (for example `v1.0.1` or `v1.1.0`).
 
+## Unreleased (milestone v1.3)
+
+### Bug fixes
+
+- **Dependency injection GraphQL auth (issue #122).** `AddOctopusEnergyClient` registered HTTP Basic on every outbound request, including `obtainKrakenToken`, which Kraken rejects as `KT-CT-1143`. `OctopusEnergyClientHandler` now applies Basic only on REST paths; GraphQL token exchange and raw JWT calls are unchanged. No public API signature changes.
+
 ## 1.1.0 - REST developer experience (21 October 2026)
 
 Milestone v1.1. Hosting, testability, workflow helpers, consumption safety, API hygiene, trim-safe REST JSON, and consumer how-tos.
@@ -36,12 +42,6 @@ Milestone v1.1. Hosting, testability, workflow helpers, consumption safety, API 
 - `OctopusEnergyParseException` is thrown for successful HTTP responses that cannot be deserialised (replacing `OctopusEnergyException` for that case). Callers catching `OctopusEnergyException` still work.
 - `OctopusEnergyTime.AssumeEuropeLondon` now throws for spring-forward gap times and resolves ambiguous autumn-back hours to standard time (GMT). Previously, gap times were accepted with an incorrect offset.
 - `ConsumptionPricePeriodMatching` now matches by rate period containing the interval start (`[ValidFrom, ValidTo)`), not exact `ValidFrom == IntervalStart`. This avoids silently dropping overlapping consumption intervals; the matched rate may use a different offset representation from `IntervalStart`. Matching uses interval start only (not full interval overlap). When multiple rates contain the start, the latest `ValidFrom` wins; equal `ValidFrom` ties prefer the first rate in the supplied list (previously duplicate keys in the internal dictionary kept the last rate).
-
-## Unreleased (milestone v1.3)
-
-### Bug fixes
-
-- **Dependency injection GraphQL auth (issue #122).** `AddOctopusEnergyClient` registered HTTP Basic on every outbound request, including `obtainKrakenToken`, which Kraken rejects as `KT-CT-1143`. `OctopusEnergyClientHandler` now applies Basic only on REST paths; GraphQL token exchange and raw JWT calls are unchanged. No public API signature changes.
 
 ## 1.2.1 - Viewer portfolio Relay fix (5 December 2026)
 

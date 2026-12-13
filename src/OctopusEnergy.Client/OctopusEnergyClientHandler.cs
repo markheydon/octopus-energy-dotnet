@@ -32,11 +32,11 @@ public sealed class OctopusEnergyClientHandler : DelegatingHandler
     }
 
     /// <summary>
-    /// Creates a handler that sends the API key as HTTP Basic authentication.
+    /// Creates a handler that sends the API key as HTTP Basic authentication on REST requests.
     /// </summary>
     /// <param name="apiKey">
-    /// Dashboard API key. Sent as HTTP Basic authentication with an empty password.
-    /// Treat as a secret; the SDK never logs it.
+    /// Dashboard API key. On REST paths, sent as HTTP Basic authentication with an empty password.
+    /// GraphQL paths do not receive Basic from this handler. Treat as a secret; the SDK never logs it.
     /// </param>
     public OctopusEnergyClientHandler(string apiKey)
     {
