@@ -105,7 +105,8 @@ public sealed class OctopusEnergyClient : IOctopusEnergyClient
     /// Public catalogue endpoints work without authentication. No <c>Authorization</c> header
     /// is added unless an API key constructor is used.
     /// For <c>IHttpClientFactory</c>, register <see cref="OctopusEnergyClientHandler"/> on the
-    /// named client and set <see cref="HttpClient.BaseAddress"/> at registration time.
+    /// named client and set <see cref="HttpClient.BaseAddress"/> at registration time. The handler
+    /// adds HTTP Basic on REST paths only; GraphQL-backed calls need an API key on this client.
     /// </remarks>
     public OctopusEnergyClient(HttpClient httpClient, OctopusEnergyRetryOptions? retryOptions = null)
         : this(httpClient, ownsHttpClient: false, apiKey: null, retryOptions)

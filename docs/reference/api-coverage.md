@@ -52,7 +52,7 @@ Curated GraphQL customer operations (milestone **v1.2**) are listed in [SCOPE.md
 | `GraphQlRelayLimits` and `ValidateFirst` | Implemented (public) |
 | `OctopusEnergyClient.GraphQl` accessor | Implemented (`internal`) |
 | REST and GraphQL response deserialisation via `OctopusEnergyJsonContext` | Implemented (`internal`; no reflection fallback in the client assembly) |
-| `AddOctopusEnergyClient` / `OctopusEnergyClientOptions` | Implemented (public; NuGet **1.2.0+**) |
+| `AddOctopusEnergyClient` / `OctopusEnergyClientOptions` | Implemented (public; NuGet **1.2.0+**). Registers `OctopusEnergyClientHandler` with HTTP Basic on REST paths only; GraphQL JWT exchange uses the API key on `OctopusEnergyClient` ([authentication](../how-to/authentication.md#hosted-applications-ihttpclientfactory)). |
 
 ### Customer operations (NuGet **1.2.0+**)
 

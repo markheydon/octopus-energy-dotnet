@@ -73,7 +73,7 @@ When not using `AddOctopusEnergyClient`, choose how the named client is authenti
 
 ### Handler carries auth
 
-Use this when other code in your host also resolves the named `HttpClient` and needs the same authentication:
+Use this when other code in your host also resolves the named `HttpClient` and needs the same REST authentication. `OctopusEnergyClientHandler` adds HTTP Basic on REST paths only; it does not add `Authorization` on `/graphql/` requests.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
