@@ -99,7 +99,9 @@ internal static class LiveApiAllowListProbeContract
     {
         return operation is "createElectricityMeterReading"
             or "createGasMeterReading"
-            or "initiateProductSwitch";
+            or "initiateProductSwitch"
+            or "joinOctoplusCampaign"
+            or "redeemLoyaltyPointsForAccountCredit";
     }
 
     private static bool ContainsDisabledFieldCode(IReadOnlyList<string> codes)

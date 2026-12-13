@@ -110,4 +110,32 @@ public sealed class OctopusEnergyClientHandlerTests
             "Expected a raw Authorization header value.");
         Assert.Equal(krakenHeader, Assert.Single(values));
     }
+
+    [Fact]
+    public async Task SendAsync_WhenGraphQlPathAndAuthenticated_DoesNotAddBasicAuthorizationHeader()
+    {
+        const string apiKey = "test-api-key-value";
+
+        QueuedHttpMessageHandler innerHandler = new();
+        innerHandler.Enqueue(HttpStatusCode.OK, "{}");
+
+        using OctopusEnergyClientHandler handler = new(apiKey)
+        {
+            InnerHandler = innerHandler,
+        };
+        using HttpClient httpClient = new(handler);
+
+        using HttpRequestMessage request = new(
+            HttpMethod.Post,
+            new Uri("https://api.example.test/v1/graphql/"));
+        using HttpResponseMessage response = await httpClient.SendAsync(request, TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        HttpRequestMessage sentRequest = Assert.Single(innerHandler.SentRequests);
+        Assert.Null(sentRequest.Headers.Authorization);
+        Assert.Contains(
+            sentRequest.Headers.Accept,
+            mediaType => string.Equals(mediaType.MediaType, "application/json", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(sentRequest.Headers.UserAgent, value => value.Product?.Name == OctopusEnergyUserAgent.ProductName);
+    }
 }

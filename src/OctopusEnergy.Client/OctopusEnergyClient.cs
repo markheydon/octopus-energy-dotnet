@@ -125,8 +125,9 @@ public sealed class OctopusEnergyClient : IOctopusEnergyClient
     /// Authentication, <c>Accept</c>, and <c>User-Agent</c> are applied per request and do not
     /// replace headers on <see cref="HttpClient.DefaultRequestHeaders"/>.
     /// When both this constructor and <see cref="OctopusEnergyClientHandler"/> supply an API key,
-    /// the client key is applied first and the handler does not replace an existing
-    /// <c>Authorization</c> header.
+    /// REST calls use HTTP Basic from the client; the handler adds Basic only on REST paths and
+    /// does not replace an existing <c>Authorization</c> header (including the raw Kraken JWT on
+    /// GraphQL). GraphQL token exchange uses the key from this constructor only.
     /// </param>
     /// <param name="retryOptions">
     /// Optional retry policy for HTTP 429 and 503 responses. When omitted,

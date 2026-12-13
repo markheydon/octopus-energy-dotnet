@@ -55,7 +55,7 @@ services.AddOctopusEnergyClient(options =>
 });
 ```
 
-`AddOctopusEnergyClient` registers a named `HttpClient`, attaches `OctopusEnergyClientHandler` when `ApiKey` is set (handler carries auth), and exposes `IOctopusEnergyClient` as a singleton. The same `ApiKey` also initialises GraphQL-backed services on the client - do not register a different key on another handler for that named client.
+`AddOctopusEnergyClient` registers a named `HttpClient`, attaches `OctopusEnergyClientHandler` when `ApiKey` is set, and exposes `IOctopusEnergyClient` as a singleton. The same `ApiKey` wires HTTP Basic on REST paths through the handler and initialises GraphQL-backed services on the client (Kraken JWT exchange uses the key on the client only). The handler does not send HTTP Basic on `/graphql/` requests so `obtainKrakenToken` can run without an `Authorization` header. Do not register a different key on another handler for that named client.
 
 Optional `OctopusEnergyClientOptions` members:
 
@@ -64,12 +64,12 @@ Optional `OctopusEnergyClientOptions` members:
 
 ### Manual registration
 
-Choose **one** place to supply the API key when not using `AddOctopusEnergyClient`:
+When not using `AddOctopusEnergyClient`, choose how the named client is authenticated:
 
-- **Handler carries auth** (recommended when the same named client is used outside the SDK), or
-- **Client carries auth** (simpler when the named client is only used with `OctopusEnergyClient`).
+- **Handler carries auth** - REST Basic when other host code also resolves the named `HttpClient`. GraphQL (`Viewer`, `RateLimits`, and other GraphQL-backed services) still requires the API key on `OctopusEnergyClient`; `new OctopusEnergyClient(httpClient)` with handler-only auth does not run viewer discovery.
+- **Client carries auth** - simpler when only `OctopusEnergyClient` uses the named client.
 
-Do not pass different keys to the handler and the client; when both are configured, the client key is applied first and the handler does not replace an existing `Authorization` header.
+`AddOctopusEnergyClient` configures both when `ApiKey` is set (handler Basic on REST only; client key for GraphQL). Do not pass different keys to the handler and the client.
 
 ### Handler carries auth
 
