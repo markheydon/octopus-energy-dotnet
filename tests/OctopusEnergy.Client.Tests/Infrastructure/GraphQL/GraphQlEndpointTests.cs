@@ -14,4 +14,34 @@ public sealed class GraphQlEndpointTests
 
         Assert.Equal("https://api.octopus.energy/v1/graphql/", graphQl.AbsoluteUri);
     }
+
+    [Fact]
+    public void RequestTargetsGraphQl_WhenAbsoluteGraphQlPath_ReturnsTrue()
+    {
+        Uri requestUri = new("https://api.octopus.energy/v1/graphql/");
+
+        Assert.True(GraphQlEndpoint.RequestTargetsGraphQl(requestUri));
+    }
+
+    [Fact]
+    public void RequestTargetsGraphQl_WhenAbsoluteRestPath_ReturnsFalse()
+    {
+        Uri requestUri = new("https://api.octopus.energy/v1/accounts/A-123/");
+
+        Assert.False(GraphQlEndpoint.RequestTargetsGraphQl(requestUri));
+    }
+
+    [Fact]
+    public void RequestTargetsGraphQl_WhenUriIsNull_ReturnsFalse()
+    {
+        Assert.False(GraphQlEndpoint.RequestTargetsGraphQl(null));
+    }
+
+    [Fact]
+    public void RequestTargetsGraphQl_WhenUriIsNotAbsolute_ReturnsFalse()
+    {
+        Uri requestUri = new("/v1/graphql/", UriKind.Relative);
+
+        Assert.False(GraphQlEndpoint.RequestTargetsGraphQl(requestUri));
+    }
 }

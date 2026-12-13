@@ -16,9 +16,11 @@ public static class OctopusEnergyClientServiceCollectionExtensions
     /// <returns>The same <paramref name="services"/> instance for chaining.</returns>
     /// <remarks>
     /// <c>Microsoft.Extensions.Http</c> is referenced transitively by <c>OctopusEnergy.Client</c>.
-    /// When <see cref="OctopusEnergyClientOptions.ApiKey"/> is set, the same key wires REST authentication on the
-    /// named <see cref="HttpClient"/> and initialises GraphQL-backed services on <see cref="OctopusEnergyClient"/>.
-    /// Do not supply a different API key on another handler or <see cref="OctopusEnergyClient"/> constructor for the same client.
+    /// When <see cref="OctopusEnergyClientOptions.ApiKey"/> is set, the same key wires HTTP Basic on REST paths
+    /// through <see cref="OctopusEnergyClientHandler"/> and initialises GraphQL-backed services on
+    /// <see cref="OctopusEnergyClient"/> (Kraken JWT exchange uses the key on the client only). The handler does not
+    /// send HTTP Basic on <c>/graphql/</c> requests. Do not supply a different API key on another handler or
+    /// <see cref="OctopusEnergyClient"/> constructor for the same client.
     /// </remarks>
     public static IServiceCollection AddOctopusEnergyClient(
         this IServiceCollection services,
