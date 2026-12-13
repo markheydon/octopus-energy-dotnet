@@ -1,7 +1,7 @@
 # Versioning Policy
 
 **Project:** OctopusEnergy.Client
-**Last updated:** 5 December 2026
+**Last updated:** 13 December 2026
 
 ---
 
@@ -39,11 +39,14 @@ Tag format: `1.x.y` (for example `1.0.0`).
 
 | Package version | Git tag | Milestone | What you get |
 |---|---|---|---|
+| **1.2.2** (published) | `v1.2.2` | v1.2 | Same as **1.2.1**, plus `AddOctopusEnergyClient` GraphQL auth fix (`KT-CT-1143`; [plan/RELEASE.md](plan/RELEASE.md#122---addoctopusenergyclient-graphql-auth-13-december-2026)) |
 | **1.2.1** (published) | `v1.2.1` | v1.2 | Same as **1.2.0**, plus GraphQL bug fixes for viewer Relay paging, rate limit wire field, and Home Mini telemetry defaults ([plan/RELEASE.md](plan/RELEASE.md#121---viewer-portfolio-relay-fix-5-december-2026)) |
 | **1.2.0** (published) | `v1.2.0` | v1.2 | REST customer core plus developer experience and curated GraphQL-backed services, typed wire enums (`WireField<T>` on selected REST models), `AddOctopusEnergyClient`, and trim-safe GraphQL JSON (`OctopusEnergyJsonContext`) |
 | **1.1.0** (published) | `v1.1.0` | v1.1 | REST customer core plus developer experience (hosting, interfaces, retries, trim-safe REST JSON) - no GraphQL accessors |
 
-The newest stable package on [nuget.org](https://www.nuget.org/packages/OctopusEnergy.Client/) is **1.2.1**. Pin `1.1.0` when you only need REST.
+The newest stable package on [nuget.org](https://www.nuget.org/packages/OctopusEnergy.Client/) is **1.2.2**. Pin `1.1.0` when you only need REST.
+
+**Upgrading 1.2.1 → 1.2.2:** bug fixes only; no intentional public API or source-breaking changes. Prefer **1.2.2** when using `AddOctopusEnergyClient` with GraphQL-backed services (`client.Viewer`, `client.RateLimits`, and so on).
 
 **Upgrading 1.2.0 → 1.2.1:** bug fixes only; no intentional public API or source-breaking changes. Prefer **1.2.1** when using `client.Viewer`, `client.RateLimits`, or parameterless `SmartMeterTelemetry.GetTelemetryAsync`.
 
@@ -103,6 +106,7 @@ The workflow builds, tests, packs `OctopusEnergy.Client`, publishes to NuGet.org
 
 | Date | Change | Reason |
 |---|---|---|
+| 13 December 2026 | Publish `1.2.2` (`AddOctopusEnergyClient` GraphQL auth) | Patch release for DI handler `KT-CT-1143` (#122) |
 | 5 December 2026 | Publish `1.2.1` (GraphQL bug fixes) | Patch release for viewer, rate limits, and telemetry |
 | 30 November 2026 | Confirm `1.2.0` as current stable on NuGet | Documentation sweep after v1.2 tag |
 | 9 November 2026 | Publish `1.2.0` (milestone v1.2) | GraphQL customer extras on NuGet |

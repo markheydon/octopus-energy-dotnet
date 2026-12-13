@@ -52,7 +52,7 @@ Curated GraphQL customer operations (milestone **v1.2**) are listed in [SCOPE.md
 | `GraphQlRelayLimits` and `ValidateFirst` | Implemented (public) |
 | `OctopusEnergyClient.GraphQl` accessor | Implemented (`internal`) |
 | REST and GraphQL response deserialisation via `OctopusEnergyJsonContext` | Implemented (`internal`; no reflection fallback in the client assembly) |
-| `AddOctopusEnergyClient` / `OctopusEnergyClientOptions` | Implemented (public; NuGet **1.2.0+**). Registers `OctopusEnergyClientHandler` with HTTP Basic on REST paths only; GraphQL JWT exchange uses the API key on `OctopusEnergyClient` ([authentication](../how-to/authentication.md#hosted-applications-ihttpclientfactory)). |
+| `AddOctopusEnergyClient` / `OctopusEnergyClientOptions` | Implemented (public; NuGet **1.2.0+** for REST, **1.2.2+** for GraphQL via DI). Registers `OctopusEnergyClientHandler` with HTTP Basic on REST paths only; GraphQL JWT exchange uses the API key on `OctopusEnergyClient` ([authentication](../how-to/authentication.md#hosted-applications-ihttpclientfactory); [1.2.2 fix](../../plan/RELEASE.md#122---addoctopusenergyclient-graphql-auth-13-december-2026)). |
 
 ### Customer operations (NuGet **1.2.0+**)
 
@@ -60,7 +60,7 @@ Runtime allow-list (8 November 2026): [graphql-customer-allow-list.md](../planni
 
 | Area | Allow-list status | Public SDK |
 |---|---|---|
-| `viewer` / multi-account | Allowed | Implemented (`ViewerService`; Relay pagination internal to `GetViewerAsync`). Use NuGet **1.2.1+** for valid portfolio selection ([1.2.1 fix](../../plan/RELEASE.md#121---viewer-portfolio-relay-fix-5-december-2026)). |
+| `viewer` / multi-account | Allowed | Implemented (`ViewerService`; Relay pagination internal to `GetViewerAsync`). Use NuGet **1.2.1+** for valid portfolio selection ([1.2.1 fix](../../plan/RELEASE.md#121---viewer-portfolio-relay-fix-5-december-2026)); **1.2.2+** when using `AddOctopusEnergyClient` ([1.2.2 fix](../../plan/RELEASE.md#122---addoctopusenergyclient-graphql-auth-13-december-2026)). |
 | `account` (minimal GraphQL projection) | Allowed | **Not a separate public service** - use REST `Accounts.GetAsync`. A dedicated GraphQL account projection remains optional future work (#23). |
 | Account meter discovery (GraphQL fields) | Allowed | **Not a separate public service** - MPAN, MPRN, and serials from REST `Accounts.GetAsync` today. GraphQL-only discovery fields are optional future work (#23). |
 | `account` → `bills` | Allowed | Implemented (#23, billing - `AccountBilling.ListBillsPageAsync`) |

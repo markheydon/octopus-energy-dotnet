@@ -25,9 +25,27 @@ For subsequent releases, bump `<Version>` in the csproj, merge to `main`, then t
 
 ## Unreleased (milestone v1.3)
 
+Tracked on GitHub milestone **v1.3** (NuGet **1.3.x** when shipped). Add release notes here before the next tag.
+
+## 1.2.2 - AddOctopusEnergyClient GraphQL auth (13 December 2026)
+
 ### Bug fixes
 
-- **Dependency injection GraphQL auth (issue #122).** `AddOctopusEnergyClient` registered HTTP Basic on every outbound request, including `obtainKrakenToken`, which Kraken rejects as `KT-CT-1143`. `OctopusEnergyClientHandler` now applies Basic only on REST paths; GraphQL token exchange and raw JWT calls are unchanged. No public API signature changes.
+- **Dependency injection GraphQL auth (issue #122).** `AddOctopusEnergyClient` registered HTTP Basic on every outbound request, including `obtainKrakenToken`, which Kraken rejects as `KT-CT-1143`. `OctopusEnergyClientHandler` now applies Basic only on REST paths; GraphQL token exchange and raw JWT calls are unchanged. Behaviour matches `new OctopusEnergyClient(apiKey)` for viewer and other GraphQL-backed calls. No public API signature changes.
+
+### 1.2.2 tag checklist (13 December 2026)
+
+**Documentation prep:**
+
+- [ ] [VERSIONING.md](../VERSIONING.md) *Latest on NuGet* and upgrade pointer for **1.2.2**.
+- [ ] [README.md](../README.md), [docs/README.md](../docs/README.md), and [NuGet package README](../src/OctopusEnergy.Client/README.md) state **1.2.2** as latest.
+
+**Release gate:**
+
+1. [ ] Release checks passed (`verify-no-em-dash.sh`, `dotnet format`, `build -c Release -warnaserror`, `test -c Release --no-build`).
+2. [ ] `<Version>` **1.2.2** in `OctopusEnergy.Client.csproj`.
+3. [ ] **1.2.2** section and checklist in this file.
+4. [ ] Tag `v1.2.2` and [Publish steps](#publish-steps).
 
 ## 1.1.0 - REST developer experience (21 October 2026)
 
@@ -87,7 +105,7 @@ Milestone **v1.2**: curated GraphQL-backed customer APIs on the same `OctopusEne
 - **Product switch (issue #28).** `IOctopusEnergyClient.ProductSwitch` (`IProductSwitchService`, `ProductSwitchInitiate`, `ProductSwitchResult`) wraps `initiateProductSwitch` when the dashboard key has switch-product or renewal permission. Obtain quoted product or offer identifiers outside the SDK.
 - **ProductsConsole sample.** Authenticated smoke exercises `Devices`, `SmartMeterTelemetry`, and `Octoplus` when `OCTOPUS_ENERGY_ACCOUNT_NUMBER` is set (device counts only; empty lists and `KT-CT-1111` are treated as successful probe paths). Electricity and gas meter reading **mutations** run only when `OCTOPUS_ENERGY_ENABLE_METER_READING_MUTATIONS=1` (see [samples/README.md](../samples/README.md)); Kraken query vs mutation outcomes are recorded separately in smoke output.
 - **GraphQL JSON source generation.** GraphQL request envelopes and service response DTOs deserialize via `OctopusEnergyJsonContext` (no reflection fallback in the client assembly). `GraphQlClient.ExecuteAsync<TData>` / `ExecuteAsync<TData,TVariables>` replace untyped variable bags; `RestClient` uses the same context-only deserializer for API error bodies.
-- **Dependency injection.** `AddOctopusEnergyClient(IServiceCollection, Action<OctopusEnergyClientOptions>)` registers a singleton `IOctopusEnergyClient` with `OctopusEnergyClientHandler` (API key on outbound requests). Documented in [authentication](../docs/how-to/authentication.md). Handler path filtering for GraphQL is in [Unreleased](#unreleased-milestone-v13) (#122).
+- **Dependency injection.** `AddOctopusEnergyClient(IServiceCollection, Action<OctopusEnergyClientOptions>)` registers a singleton `IOctopusEnergyClient` with `OctopusEnergyClientHandler` (API key on outbound requests). Documented in [authentication](../docs/how-to/authentication.md). Handler path filtering for GraphQL shipped in [1.2.2](#122---addoctopusenergyclient-graphql-auth-13-december-2026) (#122).
 - **Tracker tariff daily pricing.** No public GraphQL SDK wrapper until allow-list live probe; use REST tracker URLs or tariff rate lists ([coding notes](../docs/planning/coding-notes.md)).
 - **Trim-safe GraphQL JSON** - GraphQL envelopes and service DTOs share `OctopusEnergyJsonContext` with REST; the client assembly does not fall back to reflection. Does not claim full Native AOT compatibility for the entire package (see issue #68).
 

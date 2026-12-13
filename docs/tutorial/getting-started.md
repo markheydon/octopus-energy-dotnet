@@ -2,7 +2,7 @@
 
 `OctopusEnergy.Client` is an **unofficial**, stable .NET SDK for the Octopus Energy **customer** APIs. Most operations use REST; curated GraphQL-backed resources (viewer, rate limits, meter readings, billing, devices, telemetry, Octoplus, and product switch) share one `OctopusEnergyClient` - see [REST and GraphQL](../explanation/rest-and-graphql.md). It is not affiliated with Octopus Energy Limited, and the website terms of use are not a developer licence.
 
-**Package version:** NuGet **1.2.0** is the latest release (REST plus GraphQL extras). Pin `OctopusEnergy.Client@1.1.0` when you only need REST - [API coverage](../reference/api-coverage.md).
+**Package version:** NuGet **1.2.2** is the latest release (REST plus GraphQL extras). Pin `OctopusEnergy.Client@1.1.0` when you only need REST - [API coverage](../reference/api-coverage.md).
 
 A dashboard API key exposes your account structure and smart-meter consumption. Treat it as a secret and do not share it with third-party services you do not trust. Partner enrolment, quoting, and operations APIs are out of scope - see [customer vs partner](../explanation/customer-vs-partner.md).
 

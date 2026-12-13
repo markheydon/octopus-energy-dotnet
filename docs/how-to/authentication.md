@@ -57,6 +57,8 @@ services.AddOctopusEnergyClient(options =>
 
 `AddOctopusEnergyClient` registers a named `HttpClient`, attaches `OctopusEnergyClientHandler` when `ApiKey` is set, and exposes `IOctopusEnergyClient` as a singleton. The same `ApiKey` wires HTTP Basic on REST paths through the handler and initialises GraphQL-backed services on the client (Kraken JWT exchange uses the key on the client only). The handler does not send HTTP Basic on `/graphql/` requests so `obtainKrakenToken` can run without an `Authorization` header. Do not register a different key on another handler for that named client.
 
+NuGet **1.2.1** and earlier still send HTTP Basic on GraphQL paths via the handler, which Kraken rejects as `KT-CT-1143` during token exchange. Use **1.2.2** or later for `AddOctopusEnergyClient` with GraphQL-backed services (`client.Viewer`, `client.RateLimits`, and so on).
+
 Optional `OctopusEnergyClientOptions` members:
 
 - `HttpClientName` - defaults to `OctopusEnergy`; must match if other code resolves the same named client from the factory.
