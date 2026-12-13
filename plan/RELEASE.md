@@ -33,19 +33,19 @@ Tracked on GitHub milestone **v1.3** (NuGet **1.3.x** when shipped). Add release
 
 - **Dependency injection GraphQL auth (issue #122).** `AddOctopusEnergyClient` registered HTTP Basic on every outbound request, including `obtainKrakenToken`, which Kraken rejects as `KT-CT-1143`. `OctopusEnergyClientHandler` now applies Basic only on REST paths; GraphQL token exchange and raw JWT calls are unchanged. Behaviour matches `new OctopusEnergyClient(apiKey)` for viewer and other GraphQL-backed calls. No public API signature changes.
 
-### 1.2.2 tag checklist (13 December 2026)
+### 1.2.2 tag checklist (completed 13 December 2026)
 
 **Documentation prep:**
 
-- [ ] [VERSIONING.md](../VERSIONING.md) *Latest on NuGet* and upgrade pointer for **1.2.2**.
-- [ ] [README.md](../README.md), [docs/README.md](../docs/README.md), and [NuGet package README](../src/OctopusEnergy.Client/README.md) state **1.2.2** as latest.
+- [x] [VERSIONING.md](../VERSIONING.md) *Latest on NuGet* and upgrade pointer for **1.2.2**.
+- [x] [README.md](../README.md), [docs/README.md](../docs/README.md), and [NuGet package README](../src/OctopusEnergy.Client/README.md) state **1.2.2** as latest.
 
 **Release gate:**
 
-1. [ ] Release checks passed (`verify-no-em-dash.sh`, `dotnet format`, `build -c Release -warnaserror`, `test -c Release --no-build`).
-2. [ ] `<Version>` **1.2.2** in `OctopusEnergy.Client.csproj`.
-3. [ ] **1.2.2** section and checklist in this file.
-4. [ ] Tag `v1.2.2` and [Publish steps](#publish-steps).
+1. [x] Release checks passed (`verify-no-em-dash.sh`, `dotnet format`, `build -c Release -warnaserror`, `test -c Release --no-build`).
+2. [x] `<Version>` **1.2.2** in `OctopusEnergy.Client.csproj`.
+3. [x] **1.2.2** section and checklist in this file.
+4. [x] Tag `v1.2.2` and [Publish steps](#publish-steps).
 
 ## 1.1.0 - REST developer experience (21 October 2026)
 
