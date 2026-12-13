@@ -265,7 +265,13 @@ internal static class AllowListProbeQueries
     internal const string JoinOctoplusCampaign = """
         mutation JoinOctoplusCampaignAllowListProbe($accountNumber: String!) {
           joinOctoplusCampaign(accountNumber: $accountNumber) {
-            outcome
+            outcome {
+              octoplus {
+                hasEnrolled
+                __typename
+              }
+              __typename
+            }
             __typename
           }
         }

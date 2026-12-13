@@ -66,6 +66,8 @@ Community reports: access token ~1 hour, refresh ~7 days. The wire field `refres
 
 **Recorded header scheme (7 November 2026):** set `Authorization` to the **raw Kraken token** returned by `obtainKrakenToken` (no `JWT`, `Token`, or `Bearer` prefix). This matches the legacy Kraken GraphiQL guidance. Re-confirm with a dashboard API key via `LiveGraphQlTokenProbeTests` (`OCTOPUS_ENERGY_ENABLE_LIVE_TESTS=1` and `OCTOPUS_ENERGY_API_KEY`) before changing internals. Retry once on `KT-CT-1112` after refresh.
 
+`obtainKrakenToken` and refresh calls omit `Authorization`; `OctopusEnergyClientHandler` must not add HTTP Basic on GraphQL paths when the named `HttpClient` is also used for REST (see issue #122).
+
 Rate limits on the mutation include `email_from_graphql_input_fields` 5/m, `failed_logins_per_ip` 3/m, `ip` 50/m.
 
 ---
